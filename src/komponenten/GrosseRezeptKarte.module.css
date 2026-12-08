@@ -6,6 +6,8 @@
   border: 1px solid var(--linie);
   border-radius: 20px;
   box-shadow: var(--schatten);
+  /* Schrift und Abstände wachsen mit der Kartenbreite (cqi = 1 % der Kartenbreite) */
+  container-type: inline-size;
 }
 
 .link {
@@ -40,19 +42,21 @@
 }
 
 .symbol {
+  width: 36cqi;
+  height: 36cqi;
   color: var(--akzent);
   opacity: 0.8;
 }
 
 .text {
   display: grid;
-  gap: 10px;
-  padding: 14px 18px 18px;
+  gap: 8px;
+  padding: clamp(10px, 6cqi, 18px);
 }
 
 .titel {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: clamp(1.05rem, 8.5cqi, 1.45rem);
   font-weight: 700;
   line-height: 1.2;
   color: var(--text);
@@ -67,13 +71,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  font-size: 1.05rem;
+  gap: 6px 12px;
+  font-size: clamp(0.9rem, 6cqi, 1.05rem);
 }
 
 .zeit {
-  padding: 4px 12px;
-  font-size: 1.05rem;
+  padding: 3px 10px;
+  font-size: inherit;
 }
 
 .veggie,
@@ -95,10 +99,10 @@
 /* Herz oben rechts auf dem Bild, mit hellem Grund, damit es auf jedem Foto sichtbar ist */
 .herz {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 56px;
-  height: 56px;
+  top: 8px;
+  right: 8px;
+  width: 48px;
+  height: 48px;
   background: var(--flaeche);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
 }

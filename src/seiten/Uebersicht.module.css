@@ -21,14 +21,21 @@
   margin: 0 0 12px;
 }
 
-/* Tablet-Version: große Karten nebeneinander (Hochformat 2, Querformat 3 Spalten) */
+/* Tablet-Version: 4 große Karten pro Reihe (auf dem Handy 2) */
 .grosseListe {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 600px) {
+  .grosseListe {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
 
 .aktualisieren {
