@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Hier kannst du Angaben einzelner Rezepte von Hand festlegen. Sie gelten bei jedem Import und ersetzen, was aus den Ordnern abgeleitet wurde. Beispiel: \"rezept-12\": { \"hauptbestandteile\": [\"rind\"], \"beilagen\": [\"kartoffeln\"] }. Erlaubt: hauptbestandteile (haehnchen, schwein, rind, fisch, vegetarisch, sonstiges), beilagen (nudeln, reis, kartoffeln, gnocchi), suppe (true/false), backen (true/false).",
+  "korrekturen": {}
+}

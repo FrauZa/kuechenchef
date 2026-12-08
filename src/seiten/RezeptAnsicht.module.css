@@ -1,0 +1,73 @@
+/* Foto des Gerichts (nur Tablet-Version, wenn in der rezepte.json ein Bild steht) */
+.foto {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  margin-top: 8px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.kopf {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.titel {
+  flex: 1;
+  margin: 6px 0 10px;
+  font-size: 1.6rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta a {
+  text-decoration: none;
+}
+
+.zeitDetail {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+
+.kochen {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+.zutatenKopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.zutatenKopf h2 {
+  margin: 0;
+}
+
+.kopfKnoepfe {
+  display: flex;
+  flex: none;
+}
+
+@media print {
+  .titel {
+    font-size: 18pt;
+  }
+
+  .zutatenKopf {
+    align-items: baseline;
+  }
+}

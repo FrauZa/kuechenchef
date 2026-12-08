@@ -1,0 +1,151 @@
+.einleitung {
+  margin: -4px 0 12px;
+  color: var(--text-leise);
+}
+
+.suche {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch);
+  padding-left: 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+}
+
+.suche:focus-within {
+  border-color: var(--akzent);
+}
+
+.sucheIcon {
+  flex: none;
+  color: var(--text-leise);
+}
+
+.suche input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+.suche input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.personen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+  color: var(--text-leise);
+}
+
+.leer {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.abschnitt {
+  margin-top: 16px;
+}
+
+.abschnitt h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.gruppe {
+  margin: 14px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-leise);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.liste {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.karte {
+  position: relative;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+}
+
+.link {
+  display: block;
+  padding: 12px 56px 10px 16px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.link:active,
+.gehoertZu:active {
+  background: var(--flaeche-2);
+}
+
+.titel {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.unter {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+
+.gehoertZu {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--linie);
+  font-size: 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.gehoertZu:last-of-type {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.gehoertZu svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--akzent);
+}
+
+.gehoertZu strong {
+  font-weight: 600;
+  color: var(--akzent);
+}
+
+.herz {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+}

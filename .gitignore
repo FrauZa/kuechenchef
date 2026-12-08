@@ -1,0 +1,27 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# Persönlicher Pfad zur Rezeptsammlung
+rezepte.config.json
+
+# Wird bei jedem Import neu erzeugt
+import-bericht.txt
+
+# Küchenchef-Server: Testdaten beim Ausprobieren am PC und das fertige Paket für die Synology
+server/daten-entwicklung/
+nas-paket/
+
+# Word-Sperrdateien
+~$*.docx
+
+# ---- Tablet-Version: Rezepte gehören NICHT ins Repository ----
+# Rezeptdaten aus npm run import (nur für die NAS-Variante, bleibt auf dem PC)
+public/data/
+# Jede rezepte.json (z. B. aus npm run export), egal in welchem Ordner
+rezepte.json
+# Echte Word-Rezepte für die Import-Tests (liegen nur lokal)
+scripts/beispiele/*.docx

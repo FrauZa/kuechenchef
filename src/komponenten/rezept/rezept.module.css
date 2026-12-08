@@ -1,0 +1,355 @@
+/* ---------- Abschnitte ---------- */
+.abschnitt {
+  margin-top: 28px;
+}
+
+.abschnitt h2 {
+  font-size: 1.3rem;
+  color: var(--akzent);
+}
+
+/* ---------- Personen / Faktor ---------- */
+.personen {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+}
+
+.plusMinus {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: none;
+  border-radius: 999px;
+  background: var(--akzent-hell);
+  color: var(--akzent);
+}
+
+.plusMinus:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.personenZahl {
+  min-width: 112px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.faktoren {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Zutaten ---------- */
+.zutaten {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  background: var(--flaeche);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--linie);
+}
+
+.zutaten td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--linie);
+  vertical-align: top;
+}
+
+.zutaten tr:last-child td {
+  border-bottom: none;
+}
+
+.menge,
+.fehlt {
+  text-align: right;
+  white-space: nowrap;
+  width: 1%;
+}
+
+.menge {
+  font-weight: 700;
+}
+
+.fehlt {
+  color: var(--text-leise);
+  font-style: italic;
+}
+
+.erklaerung {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+
+.basis {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: var(--flaeche-2);
+  border-radius: var(--radius-klein);
+}
+
+.gross {
+  font-size: 1.3rem;
+}
+
+.gross .zutaten td {
+  padding: 12px 16px;
+}
+
+/* ---------- Schritte ---------- */
+.schritte {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schritt {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.schritt:last-child {
+  border-bottom: none;
+}
+
+.nummer {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  font-weight: 700;
+}
+
+.schrittText {
+  flex: 1;
+  min-width: 0;
+}
+
+.schrittText p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.schrittTitel {
+  display: block;
+  margin: 3px 0 4px;
+  font-size: 1.05rem;
+}
+
+/* ---------- Tipps & Hinweise ---------- */
+.tipp,
+.hinweisZeile {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 0 !important;
+  font-size: 0.95rem;
+  color: var(--text-leise);
+}
+
+.tipp svg,
+.hinweisZeile svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+.tipp svg {
+  color: var(--stern);
+}
+
+.zusaetze {
+  margin-top: 20px;
+  padding: 4px 14px 14px;
+  background: var(--flaeche-2);
+  border-radius: var(--radius);
+}
+
+/* ---------- Bewertung ---------- */
+.bewertung {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stern {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: var(--touch);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--stern);
+}
+
+.bewertungText {
+  margin-left: 6px;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+
+/* ---------- Eigene Notiz ---------- */
+.notiz {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 4px 10px 14px;
+  background: var(--hinweis-hg);
+  color: var(--hinweis-text);
+  border-radius: var(--radius);
+}
+
+.notiz > svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.notizInhalt {
+  flex: 1;
+  min-width: 0;
+}
+
+.notizTitel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.notizText {
+  margin: 2px 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.notiz :global(.knopf-rund) {
+  flex: none;
+  margin: -6px 0;
+  color: inherit;
+}
+
+.notizNeu {
+  padding-left: 4px;
+}
+
+.notizForm {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.notizForm textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.notizKnoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Passt dazu ---------- */
+.passtListe {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passtLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 12px 8px 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.passtLink svg {
+  flex: none;
+  color: var(--text-leise);
+}
+
+.passtArt {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-leise);
+}
+
+.passtName {
+  display: block;
+  font-weight: 600;
+}
+
+.passtUnter {
+  margin: 14px 0 8px;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+
+/* Drucken: kompakter, Schritte nicht über zwei Seiten zerteilen */
+@media print {
+  .abschnitt {
+    margin-top: 6mm;
+  }
+
+  .zutaten td {
+    padding-top: 1.2mm;
+    padding-bottom: 1.2mm;
+  }
+
+  .erklaerung {
+    display: none;
+  }
+
+  .schritt,
+  .tipp,
+  .hinweisZeile,
+  .zutaten tr {
+    break-inside: avoid;
+  }
+
+  .notiz {
+    padding: 2mm 3mm;
+    border: 0.3mm solid #000;
+    background: none !important;
+    color: #000 !important;
+    break-inside: avoid;
+  }
+
+  .nummer {
+    border: 0.3mm solid #000;
+    background: none !important;
+    color: #000 !important;
+  }
+}

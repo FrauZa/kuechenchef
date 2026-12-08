@@ -1,0 +1,136 @@
+.abschnitt {
+  margin-top: 20px;
+}
+
+.abschnitt h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.hinweis {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+}
+
+.zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--linie);
+}
+
+.zeile:first-child {
+  border-top: none;
+}
+
+.beschriftung {
+  flex: 1 1 160px;
+  display: grid;
+  gap: 2px;
+}
+
+.titel {
+  font-weight: 600;
+}
+
+.text {
+  font-size: 0.88rem;
+  color: var(--text-leise);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.schalter {
+  cursor: pointer;
+}
+
+.schalter input {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--akzent);
+}
+
+.knoepfe {
+  justify-content: flex-start;
+}
+
+.meldung {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--linie);
+  background: var(--akzent-hell);
+}
+
+.gefahr {
+  color: var(--herz);
+}
+
+.gefahrVoll {
+  background: var(--herz);
+  border-color: var(--herz);
+  color: #fff;
+}
+
+.dialogKnoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.datenschutz {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.datenschutz svg {
+  flex: none;
+  color: var(--akzent);
+}
+
+/* ---------- Gemeinsam nutzen ---------- */
+.formular {
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px 14px;
+}
+
+.mitLinie {
+  border-top: 1px solid var(--linie);
+}
+
+.formular p {
+  margin: 0;
+}
+
+.feld {
+  display: grid;
+  gap: 4px;
+}
+
+.feld input {
+  min-height: var(--touch);
+  padding: 0 12px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+  color: var(--text);
+  font-size: 1rem;
+}

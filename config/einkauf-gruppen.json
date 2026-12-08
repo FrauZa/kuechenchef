@@ -1,0 +1,33 @@
+{
+  "_hinweis": "Ordnet Zutaten anhand von Stichwörtern einer Gruppe der Einkaufsliste zu. Groß-/Kleinschreibung egal, ein Stichwort darf auch nur ein Teil des Namens sein (\"zwiebel\" passt auf \"Frühlingszwiebeln\"). Passen mehrere Stichwörter, gewinnt das genaueste (längste). Ein Stichwort am Wortende zählt etwas mehr, weil im Deutschen der letzte Wortteil entscheidet (\"Tomatenpesto\" ist Pesto, keine Tomate). Sehr kurze Stichwörter (bis 3 Buchstaben, z. B. \"ei\") zählen nur als ganzes Wort. Alles ohne Treffer landet unter \"Sonstiges\". Die Reihenfolge der Gruppen ist auch die Reihenfolge in der Liste. Nach einer Änderung: Seite neu laden (bzw. für das Hosting neu bauen).",
+  "gruppen": [
+    {
+      "name": "Obst & Gemüse",
+      "stichwoerter": ["zwiebel", "knoblauch", "kartoffel", "süßkartoffel", "brokkoli", "paprika", "tomate", "gurke", "zucchini", "möhre", "karotte", "lauch", "porree", "spinat", "salat", "rucola", "pilz", "champignon", "aubergine", "mais", "erbse", "bohne", "kürbis", "sellerie", "ingwer", "chili", "zitrone", "limette", "apfel", "avocado", "petersilie", "schnittlauch", "koriander", "basilikum", "dill", "minze", "thymian", "rosmarin", "kräuter", "lauchzwiebel", "frühlingszwiebel", "kohl", "blumenkohl", "rote bete", "radieschen", "coleslaw"]
+    },
+    {
+      "name": "Fleisch & Fisch",
+      "stichwoerter": ["hähnchen", "huhn", "pute", "schwein", "rind", "beef", "hack", "speck", "bacon", "schinken", "wurst", "chorizo", "lachs", "garnele", "fisch", "thunfisch", "kabeljau", "seelachs", "filet", "steak", "schnitzel", "geschnetzeltes"]
+    },
+    {
+      "name": "Kühlregal",
+      "stichwoerter": ["milch", "sahne", "schmand", "crème fraîche", "creme fraiche", "joghurt", "quark", "frischkäse", "käse", "mozzarella", "feta", "parmesan", "gouda", "cheddar", "ricotta", "mascarpone", "ei", "eier", "butter", "gnocchi", "spätzle", "klöße", "linguine", "girasoli", "tortilla", "hefe", "teig"]
+    },
+    {
+      "name": "Brot & Backwaren",
+      "stichwoerter": ["brot", "brötchen", "buns", "fladenbrot", "toast"]
+    },
+    {
+      "name": "Nudeln, Reis & Vorrat",
+      "stichwoerter": ["nudel", "spaghetti", "penne", "rigatoni", "fettuccine", "pasta", "reis", "mehl", "linsen", "kichererbse", "kidneybohne", "schwarze bohne", "dose", "passierte", "stückige tomate", "tomatenmark", "kokosmilch", "semmelbrösel", "paniermehl", "pankomehl", "nüsse", "mandel", "sesam", "kerne", "pistazie", "couscous", "bulgur", "haferflocken", "stärke", "tortilla-chips", "honig", "marmelade", "chutney", "zucker"]
+    },
+    {
+      "name": "Soßen & Würzmittel",
+      "stichwoerter": ["ketchup", "mayonnaise", "aioli", "senf", "sriracha", "worcester", "pesto", "salsa", "balsamico", "essig", "soße", "sauce","brühe", "brühpulver", "fond", "paste", "demi-glace"]
+    },
+    {
+      "name": "Gewürze",
+      "stichwoerter": ["paprikapulver", "curry", "kreuzkümmel", "cumin", "kurkuma", "zimt", "muskat", "oregano", "chiliflocken", "chili-mix", "cayenne", "gewürz", "gewürzmischung", "lorbeer", "piment", "pfeffer"]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+.unterzeile {
+  margin: -4px 0 12px;
+  color: var(--text-leise);
+}
+
+.fortschritt {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.balken {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+  overflow: hidden;
+}
+
+.balken div {
+  height: 100%;
+  background: var(--akzent);
+  transition: width 0.2s;
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.meldung {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-klein);
+  background: var(--akzent-hell);
+}
+
+.eingabe {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.eingabe input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.eingabe button {
+  min-width: var(--touch);
+  padding: 0;
+}
+
+.gruppen {
+  display: grid;
+  gap: 14px;
+}
+
+.gruppe {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 4px 0;
+  break-inside: avoid;
+}
+
+.gruppe h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 14px 4px;
+  font-size: 1.05rem;
+}
+
+.anzahl {
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--akzent-hell);
+  color: var(--akzent);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.hinweis {
+  margin: 0 14px 4px;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+
+.gruppe ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gruppe li {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--linie);
+}
+
+.gruppe li:first-child {
+  border-top: none;
+}
+
+.zeile {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.zeile input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--akzent);
+}
+
+.text {
+  flex: 1;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.oben {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.menge {
+  flex: none;
+  max-width: 50%;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.details {
+  font-size: 0.8rem;
+  color: var(--text-leise);
+}
+
+.geaendert {
+  color: var(--hinweis-text);
+}
+
+.erledigt .name,
+.erledigt .menge {
+  text-decoration: line-through;
+  color: var(--text-leise);
+}
+
+.loeschen {
+  margin-right: 4px;
+  color: var(--text-leise);
+}
+
+.zuruecksetzen {
+  margin-top: 16px;
+}
+
+.kopierfeld {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+/* Breiter Bildschirm: Gruppen in zwei Spalten */
+@media (min-width: 760px) {
+  .gruppen {
+    display: block;
+    columns: 2;
+    column-gap: 14px;
+  }
+
+  .gruppe {
+    margin-bottom: 14px;
+  }
+}

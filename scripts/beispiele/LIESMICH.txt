@@ -1,0 +1,4 @@
+(Tablet-Repository: Die Word-Dateien hier werden NICHT ins Repository übernommen, siehe .gitignore.)
+Lege hier 2–3 Rezept-Word-Dateien (und gern eine Sammlung) zum Testen ab.
+Die automatischen Tests des Import-Skripts lesen diese Dateien.
+Tipp: Nimm verschiedene Fälle, z. B. ein normales Rezept, ein Rezept mit Zeitspanne und ein Brot-Rezept.

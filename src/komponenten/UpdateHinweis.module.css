@@ -1,0 +1,26 @@
+.hinweis {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-hoehe) + env(safe-area-inset-bottom) + 10px);
+  z-index: 20;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(688px, calc(100% - 2 * var(--abstand)));
+  padding: 8px 8px 8px 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--akzent);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+}
+
+.hinweis > svg {
+  flex: none;
+  color: var(--akzent);
+}
+
+.text {
+  flex: 1;
+  font-size: 0.95rem;
+}

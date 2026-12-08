@@ -1,0 +1,31 @@
+.wahl {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  background: var(--flaeche-2);
+  border-radius: 999px;
+}
+
+.wahl button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--akzent-hell);
+  color: var(--akzent);
+  cursor: pointer;
+}
+
+.wahl button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.wahl output {
+  min-width: 72px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

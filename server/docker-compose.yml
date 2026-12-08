@@ -1,0 +1,20 @@
+# Küchenchef-Server für den Container Manager der Synology.
+# Anleitung: HOSTING.md, Abschnitt „Gemeinsame Daten auf der Synology“.
+#
+# Vor dem ersten Start: unten bei KUECHENCHEF_PASSWORT euer gemeinsames Passwort eintragen
+# (mindestens 8 Zeichen). Wird es später geändert, müssen sich alle Geräte neu anmelden.
+
+services:
+  kuechenchef:
+    image: node:24-alpine
+    container_name: kuechenchef
+    restart: unless-stopped
+    working_dir: /kuechenchef
+    command: ["node", "start.mjs"]
+    environment:
+      KUECHENCHEF_PASSWORT: "HIER-EUER-PASSWORT"
+      TZ: Europe/Berlin
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./:/kuechenchef

@@ -1,0 +1,166 @@
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.kopf h1 {
+  margin: 0;
+}
+
+.unter {
+  font-size: 1.1rem;
+  margin-top: 18px;
+}
+
+.breit {
+  width: 100%;
+  min-height: 52px;
+}
+
+.woche {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.woche label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.woche input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.knoepfe :global(.knopf-haupt) {
+  flex: 1;
+}
+
+.klein {
+  margin: 6px 0 12px;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+
+.liste {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zusammenfassung {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--flaeche-2);
+  border-radius: var(--radius);
+}
+
+.zusammenfassung p {
+  margin: 0 0 6px;
+}
+
+.hinweise {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hinweise li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 6px;
+  color: var(--hinweis-text);
+}
+
+.hinweise svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+.verlauf {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verlaufKarte {
+  padding: 12px 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+}
+
+.verlaufKarte h2 {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+}
+
+.verlaufKarte ol {
+  margin: 8px 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.verlaufKarte li {
+  padding: 2px 0;
+}
+
+.verlaufTag {
+  display: inline-block;
+  width: 30px;
+  font-weight: 700;
+  color: var(--text-leise);
+}
+
+.aktuell {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+
+.druckOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch);
+  margin: 8px 0 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.druckOption input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--akzent);
+}

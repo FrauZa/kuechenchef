@@ -1,0 +1,344 @@
+/* ---------- Tageskarten ---------- */
+.tage {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  position: relative;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  touch-action: manipulation;
+}
+
+.frei {
+  background: transparent;
+  box-shadow: none;
+  border-style: dashed;
+}
+
+.gesperrt {
+  border-color: var(--akzent);
+  box-shadow: 0 0 0 1px var(--akzent);
+}
+
+.ziel {
+  outline: 3px dashed var(--akzent);
+  outline-offset: 2px;
+}
+
+.ziehen {
+  z-index: 10;
+  opacity: 0.9;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+.tagKopf {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 0 0;
+}
+
+.griff {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: var(--touch);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-leise);
+  cursor: grab;
+  touch-action: none; /* nötig, damit Ziehen mit dem Finger funktioniert */
+}
+
+.griffPlatz {
+  width: 12px;
+}
+
+.tagName {
+  flex: 1;
+  font-weight: 700;
+}
+
+.datum {
+  margin-left: 4px;
+  font-weight: 400;
+  color: var(--text-leise);
+}
+
+.personen {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+
+.schlossZu {
+  color: var(--akzent) !important;
+}
+
+.tagInhalt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.frei .tagInhalt {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.klein {
+  min-height: 40px;
+  padding: 0 10px;
+}
+
+.gericht {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.gerichtMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.warnung {
+  font-size: 0.85rem;
+  color: var(--lang-text);
+}
+
+.beilage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--text-leise);
+}
+
+.beilage a {
+  color: var(--akzent);
+}
+
+.beilageWeg {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-leise);
+}
+
+.aktionen {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--linie);
+}
+
+.aktionen button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: var(--akzent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.aktionen button + button {
+  border-left: 1px solid var(--linie);
+}
+
+.aktionen button:disabled {
+  color: var(--text-leise);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.meldung {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  background: var(--hinweis-hg);
+  color: var(--hinweis-text);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* ---------- Tage einstellen ---------- */
+.einstellungen {
+  margin-bottom: 14px;
+  padding: 12px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+}
+
+.schnell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.einstellListe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.einstellZeile {
+  display: grid;
+  grid-template-columns: 64px auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.einstellTag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.einstellTag input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--akzent);
+}
+
+.miniPersonen {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.miniPersonen span {
+  min-width: 34px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.miniPersonen button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--akzent-hell);
+  color: var(--akzent);
+}
+
+.miniPersonen button:disabled {
+  opacity: 0.35;
+}
+
+.einstellZeile select {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+}
+
+/* ---------- Auswahlfenster ---------- */
+.suche {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  color: var(--text-leise);
+}
+
+.suche input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.auswahlGruppe {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+  color: var(--text-leise);
+}
+
+.auswahlListe {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auswahlZeile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  text-align: left;
+}
+
+.auswahlTitel {
+  font-weight: 600;
+}
+
+.auswahlMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.schonDa {
+  color: var(--mittel-text);
+}

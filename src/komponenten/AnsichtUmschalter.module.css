@@ -1,0 +1,24 @@
+.umschalter {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--flaeche-2);
+  border-radius: 999px;
+}
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--text-leise);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.aktiv {
+  background: var(--flaeche);
+  color: var(--akzent);
+  box-shadow: var(--schatten);
+}

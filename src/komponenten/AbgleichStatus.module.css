@@ -1,0 +1,53 @@
+.status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+
+.status svg {
+  flex: none;
+}
+
+.offline {
+  color: var(--mittel-text);
+}
+
+.problem {
+  color: var(--herz);
+}
+
+.erneut {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dreht {
+  animation: drehen 1.2s linear infinite;
+}
+
+@keyframes drehen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dreht {
+    animation: none;
+  }
+}
+
+@media print {
+  .status {
+    display: none;
+  }
+}

@@ -1,0 +1,57 @@
+.kopf {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Titelbild: Brett mit Gemüse und Kräutern. Oben ist das Bild dunkel – dort steht die Überschrift. */
+.titelbild {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #1a1a1a; /* bis das Bild geladen ist */
+}
+
+/* Tablet-Version mit breiter Übersicht: Bild flacher, damit die Karten schnell sichtbar sind */
+:global(.inhalt-breit) .titelbild {
+  aspect-ratio: 3 / 1;
+}
+
+.titelbild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 80%; /* Brett und Kräuter im Blick behalten, wenn beschnitten wird */
+}
+
+/* Leichter Verlauf oben links, damit die Schrift immer gut lesbar ist */
+.titelbild::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0) 45%);
+  pointer-events: none;
+}
+
+.titelbild h1 {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 18px;
+  margin: 0;
+  color: #fff;
+  font-size: 2rem;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+
+@media (min-width: 600px) {
+  .titelbild h1 {
+    top: 22px;
+    left: 26px;
+    font-size: 2.5rem;
+  }
+}

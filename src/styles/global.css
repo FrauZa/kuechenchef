@@ -1,0 +1,359 @@
+/* ---------- Farben und Maße ---------- */
+:root {
+  --akzent: #2e5b4e;
+  --akzent-hell: #e3eeea;
+  --auf-akzent: #ffffff;
+  --hintergrund: #f7f6f2;
+  --flaeche: #ffffff;
+  --flaeche-2: #efede7;
+  --text: #1f2a26;
+  --text-leise: #5f6b66;
+  --linie: #dedcd5;
+  --hinweis-hg: #fbf3df;
+  --hinweis-text: #5c4710;
+  --herz: #c2410c;
+  --stern: #b7791f;
+
+  /* Zeit-Abzeichen */
+  --schnell-hg: #e3eeea;
+  --schnell-text: #24493f;
+  --mittel-hg: #fbf0d9;
+  --mittel-text: #6b4e0e;
+  --lang-hg: #f6e3dc;
+  --lang-text: #7d3420;
+
+  --radius: 12px;
+  --radius-klein: 8px;
+  --abstand: 16px;
+  --nav-hoehe: 64px;
+  --touch: 48px; /* Mindestgröße für Tipp-Flächen */
+  --schatten: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.04);
+
+  color-scheme: light;
+}
+
+/* Dunkel: nach Handy-Einstellung, außer hell ist fest gewählt … */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --akzent: #7fbfa9;
+    --akzent-hell: #1f3a32;
+    --auf-akzent: #0f1a17;
+    --hintergrund: #121715;
+    --flaeche: #1b2220;
+    --flaeche-2: #242d2a;
+    --text: #e6ece9;
+    --text-leise: #9aa8a2;
+    --linie: #2e3835;
+    --hinweis-hg: #3a3220;
+    --hinweis-text: #f0dfb0;
+    --herz: #fb923c;
+    --stern: #f2c14e;
+    --schnell-hg: #1f3a32;
+    --schnell-text: #a8d8c6;
+    --mittel-hg: #3a3220;
+    --mittel-text: #f0d79a;
+    --lang-hg: #3d2620;
+    --lang-text: #f3b9a5;
+    --schatten: none;
+    color-scheme: dark;
+  }
+}
+
+/* … oder fest in den Einstellungen gewählt */
+:root[data-theme="dark"] {
+  --akzent: #7fbfa9;
+  --akzent-hell: #1f3a32;
+  --auf-akzent: #0f1a17;
+  --hintergrund: #121715;
+  --flaeche: #1b2220;
+  --flaeche-2: #242d2a;
+  --text: #e6ece9;
+  --text-leise: #9aa8a2;
+  --linie: #2e3835;
+  --hinweis-hg: #3a3220;
+  --hinweis-text: #f0dfb0;
+  --herz: #fb923c;
+  --stern: #f2c14e;
+  --schnell-hg: #1f3a32;
+  --schnell-text: #a8d8c6;
+  --mittel-hg: #3a3220;
+  --mittel-text: #f0d79a;
+  --lang-hg: #3d2620;
+  --lang-text: #f3b9a5;
+  --schatten: none;
+  color-scheme: dark;
+}
+
+/* ---------- Grundlagen ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: 1.75rem;
+  color: var(--akzent);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--akzent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--akzent);
+  outline-offset: 2px;
+}
+
+code {
+  background: var(--akzent-hell);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.app {
+  min-height: 100dvh;
+}
+
+.inhalt {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--abstand) var(--abstand) calc(var(--nav-hoehe) + var(--abstand) + env(safe-area-inset-bottom));
+}
+
+/* Tablet-Version: Rezeptübersicht breiter */
+.inhalt.inhalt-breit {
+  max-width: 1180px;
+}
+
+.leise {
+  color: var(--text-leise);
+}
+
+.hinweis {
+  background: var(--hinweis-hg);
+  color: var(--hinweis-text);
+  padding: 12px var(--abstand);
+  border-radius: var(--radius);
+}
+
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 18px;
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  background: var(--flaeche);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.knopf:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.knopf-haupt {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--auf-akzent);
+}
+
+.knopf-flach {
+  border-color: transparent;
+  background: transparent;
+  color: var(--akzent);
+}
+
+.knopf-rund {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-leise);
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  background: var(--flaeche);
+  color: var(--text);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--auf-akzent);
+  font-weight: 600;
+}
+
+.chip-klein {
+  min-height: 0;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  background: var(--flaeche-2);
+  border-color: transparent;
+  color: var(--text-leise);
+}
+
+/* ---------- Mengen und Basiszutaten im Zubereitungstext ---------- */
+mark.menge {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--akzent-hell);
+  color: var(--akzent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.basis {
+  text-decoration: underline dotted var(--text-leise);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Zeit-Abzeichen ---------- */
+.zeit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.zeit-schnell {
+  background: var(--schnell-hg);
+  color: var(--schnell-text);
+}
+
+.zeit-mittel {
+  background: var(--mittel-hg);
+  color: var(--mittel-text);
+}
+
+.zeit-lang {
+  background: var(--lang-hg);
+  color: var(--lang-text);
+}
+
+.zeit-unbekannt {
+  background: var(--flaeche-2);
+  color: var(--text-leise);
+}
+
+/* ---------- Drucken (A4) ---------- */
+/* "nur-drucken": nur auf Papier sichtbar, "nicht-drucken": nur am Bildschirm */
+.nur-drucken {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  /* Immer helle Farben auf Papier, egal ob Dunkelmodus */
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    --hintergrund: #fff;
+    --flaeche: #fff;
+    --flaeche-2: #f2f2f2;
+    --text: #000;
+    --text-leise: #444;
+    --linie: #bbb;
+    --akzent: #2e5b4e;
+    --akzent-hell: #e3eeea;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  .inhalt {
+    max-width: none;
+    padding: 0;
+  }
+
+  .nicht-drucken {
+    display: none !important;
+  }
+
+  .nur-drucken {
+    display: revert !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

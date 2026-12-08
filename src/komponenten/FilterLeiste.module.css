@@ -1,0 +1,142 @@
+.leiste {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 calc(-1 * var(--abstand)) 12px;
+  padding: 8px var(--abstand) 12px;
+  background: var(--hintergrund);
+  border-bottom: 1px solid var(--linie);
+}
+
+.suche {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch);
+  padding-left: 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+}
+
+.suche:focus-within {
+  border-color: var(--akzent);
+}
+
+.sucheIcon {
+  flex: none;
+  color: var(--text-leise);
+}
+
+.suche input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+/* Eigenes Leeren-Kreuz statt dem des Browsers */
+.suche input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.zeile {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.zahl {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  font-size: 0.8rem;
+}
+
+.sortierung {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding-left: 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  color: var(--text-leise);
+}
+
+.sortierung select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding-right: 14px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.aktiv {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bereich {
+  margin-top: 12px;
+  padding: 4px 14px 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  max-height: 65dvh;
+  overflow-y: auto;
+}
+
+.bereich fieldset {
+  margin: 12px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.bereich legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anzahl {
+  opacity: 0.7;
+  font-size: 0.85em;
+}
+
+.erklaerung {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+
+.knoepfe {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}

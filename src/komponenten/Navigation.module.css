@@ -1,0 +1,33 @@
+.leiste {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--flaeche);
+  border-top: 1px solid var(--linie);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 10;
+}
+
+.punkt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--nav-hoehe);
+  color: var(--text-leise);
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+
+.aktiv {
+  color: var(--akzent);
+  font-weight: 700;
+}
+
+@media print {
+  .leiste {
+    display: none;
+  }
+}

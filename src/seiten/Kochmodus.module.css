@@ -1,0 +1,126 @@
+.kochmodus {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: var(--hintergrund);
+  padding-top: env(safe-area-inset-top);
+}
+
+.kopf {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px 6px 4px;
+  background: var(--flaeche);
+  border-bottom: 1px solid var(--linie);
+}
+
+.kopfText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rezeptTitel {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+
+.fortschritt {
+  height: 4px;
+  background: var(--flaeche-2);
+}
+
+.fortschritt div {
+  height: 100%;
+  background: var(--akzent);
+  transition: width 0.25s ease;
+}
+
+.inhalt {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px 32px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.schrittNr {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--text-leise);
+}
+
+.schrittTitel {
+  margin: 0 0 14px;
+  font-size: 2rem;
+}
+
+.text {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.tipp {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  background: var(--hinweis-hg);
+  color: var(--hinweis-text);
+  border-radius: var(--radius);
+  font-size: 1.2rem;
+}
+
+.tipp svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+/* Eigene Notiz auf dem Zutaten-Bildschirm: über der Tabelle */
+.notiz {
+  margin: 0 0 16px;
+  white-space: pre-line;
+}
+
+.fertig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 15vh;
+  text-align: center;
+}
+
+.fertig h1 {
+  font-size: 2.4rem;
+}
+
+.fuss {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--flaeche);
+  border-top: 1px solid var(--linie);
+}
+
+.fuss :global(.knopf) {
+  min-height: 60px;
+  font-size: 1.15rem;
+}

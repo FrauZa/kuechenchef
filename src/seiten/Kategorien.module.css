@@ -1,0 +1,50 @@
+.ueberschrift {
+  margin: 20px 0 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-leise);
+}
+
+.raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kachel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  min-height: 112px;
+  padding: 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.kachel:active {
+  background: var(--flaeche-2);
+}
+
+.icon {
+  margin-bottom: auto;
+  color: var(--akzent);
+}
+
+.name {
+  margin-top: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.anzahl {
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}

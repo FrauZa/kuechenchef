@@ -1,0 +1,51 @@
+.willkommen {
+  max-width: 560px;
+  margin: 32px auto;
+  text-align: center;
+}
+
+.willkommen h1 {
+  font-size: 2rem;
+  margin: 0 0 12px;
+}
+
+.willkommen > p {
+  font-size: 1.2rem;
+}
+
+.gross {
+  margin: 24px 0;
+}
+
+.grosserKnopf {
+  min-height: 72px;
+  padding: 0 32px;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.klein {
+  display: inline-grid;
+  gap: 6px;
+}
+
+.klein label {
+  cursor: pointer;
+}
+
+.laeuft {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.ok {
+  margin: 8px 0 0;
+  color: var(--schnell-text);
+  font-weight: 600;
+}
+
+.tipp {
+  font-size: 0.95rem;
+  color: var(--text-leise);
+  line-height: 1.5;
+}

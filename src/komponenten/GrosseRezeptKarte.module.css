@@ -1,0 +1,104 @@
+.karte {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 20px;
+  box-shadow: var(--schatten);
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:active {
+  background: var(--flaeche-2);
+}
+
+.link:active .bild img {
+  transform: scale(0.98);
+}
+
+.bild {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--akzent-hell);
+}
+
+.bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.1s;
+}
+
+.symbol {
+  color: var(--akzent);
+  opacity: 0.8;
+}
+
+.text {
+  display: grid;
+  gap: 10px;
+  padding: 14px 18px 18px;
+}
+
+.titel {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  /* höchstens drei Zeilen, damit die Karten gleich hoch wirken */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 1.05rem;
+}
+
+.zeit {
+  padding: 4px 12px;
+  font-size: 1.05rem;
+}
+
+.veggie,
+.sterne {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.veggie {
+  color: var(--schnell-text);
+}
+
+.sterne {
+  color: var(--stern);
+}
+
+/* Herz oben rechts auf dem Bild, mit hellem Grund, damit es auf jedem Foto sichtbar ist */
+.herz {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 56px;
+  height: 56px;
+  background: var(--flaeche);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
