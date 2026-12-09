@@ -52,6 +52,7 @@ Unter *Einstellungen → Gemeinsam nutzen* verbindest du ein Gerät mit eurem K�
 - `datenquelle.config.ts` – Weiche: Tablet-Version (`lokal`) oder NAS-Version (`nas`)
 - `src/daten/rezeptdaten.ts` – einziger Zugriff auf die Rezepte; ruft `src/daten/quelle/nas.ts` oder `src/daten/quelle/lokal.ts` auf
 - `rezepte.config.json` – Pfad zur Rezeptsammlung; für `npm run export` auch `exportDatei` und `bilderordner` (Standard: Ordner `Bilder` neben der Rezeptsammlung)
+  - Fotos: Dateiname beginnt mit `Rezept_NN` (z. B. `Rezept_07_Lasagne.jpg`). Der Export verkleinert sie automatisch auf höchstens 1000 Pixel Breite; die Originale bleiben unverändert. Liegt ein Foto nicht direkt im Bilderordner, wird auch in dessen Unterordnern gesucht (z. B. `Bilder\Tablet`).
 - `vercel.json` – Einstellungen für Vercel
 - `config/einkauf-gruppen.json` – welche Zutat in welche Gruppe der Einkaufsliste gehört
 - `config/rezept-korrekturen.json` – Angaben einzelner Rezepte von Hand festlegen (z. B. Hauptbestandteil)

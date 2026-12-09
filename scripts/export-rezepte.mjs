@@ -16,16 +16,23 @@
 //
 // Fotos: Dateiname beginnt mit der Rezeptnummer, z. B. „Rezept_07.jpg“ oder „Rezept_07_Lasagne.webp“
 // (jpg, jpeg, png, webp). Sie dürfen im Bilderordner oder direkt neben der Word-Datei liegen.
-// Tipp: Fotos vorher auf ca. 1200 Pixel Breite verkleinern, dann bleibt die Datei klein.
+// Fehlt ein Foto dort, wird auch in den Unterordnern des Bilderordners gesucht (z. B. Bilder\Tablet).
+// Die Originalfotos bleiben unverändert. In die rezepte.json kommt eine verkleinerte Kopie
+// (höchstens 1000 Pixel breit, JPEG), damit die Datei auf dem Tablet schnell lädt.
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
+import sharp from "sharp";
 import { leseRezeptsammlung } from "./import/einlesen.mjs";
 import { erstelleBericht } from "./import/bericht.mjs";
 
 const projekt = resolve(import.meta.dirname, "..");
 const BILD_TYPEN = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
-const GROSSES_BILD = 400 * 1024;
+/** Fotos werden für die rezepte.json auf diese Breite verkleinert (größere Fotos), Seitenverhältnis bleibt. */
+const BILD_BREITE = 1000;
+const BILD_QUALITAET = 75;
+/** Ab dieser Größe (nach dem Verkleinern) gibt es einen Hinweis im Bericht. */
+const GROSSES_BILD = 300 * 1024;
 /** Kennzeichen der Datei – App und Skript erkennen daran „ihre“ rezepte.json. */
 const FORMAT = "kuechenchef-rezepte";
 
@@ -82,10 +89,30 @@ function bilderIn(ordner) {
 }
 
 const ausBilderordner = bilderIn(bilderordner);
+/** Unterordner des Bilderordners (z. B. „Tablet“) – nur genutzt, wenn sonst kein Foto da ist. */
+const ausUnterordnern = new Map();
+if (existsSync(bilderordner)) {
+  for (const eintrag of readdirSync(bilderordner, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!eintrag.isDirectory()) continue;
+    for (const [nummer, pfade] of bilderIn(join(bilderordner, eintrag.name))) {
+      ausUnterordnern.set(nummer, [...(ausUnterordnern.get(nummer) ?? []), ...pfade]);
+    }
+  }
+}
 const nebenWord = new Map(); // Ordner → Bilder darin (nur einmal lesen)
 const bildWarnungen = [];
 let mitBild = 0;
 let bilderGroesse = 0;
+let originaleGroesse = 0;
+
+/** Foto drehen (laut Kamera-Angabe), verkleinern und als JPEG zurückgeben. */
+async function verkleinern(pfad) {
+  return sharp(pfad)
+    .rotate()
+    .resize({ width: BILD_BREITE, withoutEnlargement: true })
+    .jpeg({ quality: BILD_QUALITAET, mozjpeg: true })
+    .toBuffer();
+}
 
 for (const rezept of rezepte) {
   const kandidaten = [...(ausBilderordner.get(rezept.nummer) ?? [])];
@@ -94,19 +121,27 @@ for (const rezept of rezepte) {
     if (!nebenWord.has(pfad)) nebenWord.set(pfad, bilderIn(pfad));
     kandidaten.push(...(nebenWord.get(pfad).get(rezept.nummer) ?? []));
   }
+  if (!kandidaten.length) kandidaten.push(...(ausUnterordnern.get(rezept.nummer) ?? []));
   if (!kandidaten.length) continue;
 
   // Kürzester Name zuerst: „Rezept_12.jpg“ vor „Rezept_12_zweites.jpg“
   const name_ = (p) => basename(p, extname(p));
   kandidaten.sort((a, b) => name_(a).length - name_(b).length || a.localeCompare(b));
   const pfad = kandidaten[0];
-  const daten = readFileSync(pfad);
-  rezept.bild = `data:${BILD_TYPEN[extname(pfad).toLowerCase()]};base64,${daten.toString("base64")}`;
+  const name = `Rezept ${String(rezept.nummer).padStart(2, "0")} – ${rezept.titel}`;
+  let daten;
+  try {
+    daten = await verkleinern(pfad);
+  } catch (e) {
+    bildWarnungen.push(`${name}: Foto lässt sich nicht lesen (${pfad}): ${e.message}`);
+    continue;
+  }
+  rezept.bild = `data:image/jpeg;base64,${daten.toString("base64")}`;
   mitBild++;
   bilderGroesse += daten.length;
-  const name = `Rezept ${String(rezept.nummer).padStart(2, "0")} – ${rezept.titel}`;
+  originaleGroesse += statSync(pfad).size;
   if (new Set(kandidaten).size > 1) bildWarnungen.push(`${name}: mehrere Fotos gefunden, genommen: ${pfad}`);
-  if (daten.length > GROSSES_BILD) bildWarnungen.push(`${name}: Foto ist groß (${kb(daten.length)}) – besser verkleinern.`);
+  if (daten.length > GROSSES_BILD) bildWarnungen.push(`${name}: Foto ist auch verkleinert noch groß (${kb(daten.length)}).`);
 }
 
 // --- 4. Speichern und Bericht ---
@@ -134,8 +169,8 @@ console.log(
 );
 const linie = "─".repeat(64);
 console.log(linie);
-console.log(` Fotos:    ${mitBild} von ${rezepte.length} Rezepten (${kb(bilderGroesse)})`);
-console.log(`           gesucht in ${bilderordner}${existsSync(bilderordner) ? "" : " (Ordner gibt es noch nicht)"}`);
+console.log(` Fotos:    ${mitBild} von ${rezepte.length} Rezepten (${kb(bilderGroesse)}, verkleinert von ${kb(originaleGroesse)})`);
+console.log(`           gesucht in ${bilderordner}${existsSync(bilderordner) ? " (und Unterordnern)" : " (Ordner gibt es noch nicht)"}`);
 console.log(`           und neben den Word-Dateien (Name beginnt mit Rezept_NN, z. B. Rezept_07.jpg)`);
 for (const w of bildWarnungen) console.log(`   ⚠ ${w}`);
 console.log(linie);
