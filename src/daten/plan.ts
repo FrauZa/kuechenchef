@@ -65,6 +65,14 @@ export function tageAusVorlage(standardPersonen: number, vorlage?: PlanTag[]): P
   });
 }
 
+/** Für Partial<PlanTag>: Gericht, Beilage und Sperre eines Tages entfernen. */
+export const OHNE_GERICHT = {
+  rezeptId: null,
+  eigenesGericht: undefined,
+  beilageId: undefined,
+  gesperrt: false,
+} as const satisfies Partial<PlanTag>;
+
 export function leererPlan(wocheAb: string, tage: PlanTag[]): Wochenplan {
   return { id: neueId(), erstelltAm: new Date().toISOString(), wocheAb, tage };
 }

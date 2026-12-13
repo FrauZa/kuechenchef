@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
-import { CalendarPlus, History, Info, Printer, Settings2, ShoppingCart, Shuffle, Undo2 } from "lucide-react";
+import { CalendarPlus, History, Info, NotebookPen, Printer, Settings2, ShoppingCart, Shuffle, Undo2 } from "lucide-react";
 import Ladezustand from "../komponenten/Ladezustand";
 import AbgleichStatus from "../komponenten/AbgleichStatus";
 import Dialog from "../komponenten/Dialog";
@@ -9,10 +9,20 @@ import TagKarte from "../komponenten/plan/TagKarte";
 import TageEinstellungen from "../komponenten/plan/TageEinstellungen";
 import RezeptAuswahl from "../komponenten/plan/RezeptAuswahl";
 import BeilagenAuswahl from "../komponenten/plan/BeilagenAuswahl";
+import EigenesGerichtFormular from "../komponenten/plan/EigenesGerichtFormular";
 import WochenplanDruck from "../komponenten/druck/WochenplanDruck";
 import { useEinkaufsliste } from "../daten/einkauf";
 import { useAktuellerPlan, useSpeicher } from "../daten/speicher";
-import { aufMontag, kuerzlicheRezepte, leererPlan, plusTage, standardWocheAb, tageAusVorlage, usePlanKontext } from "../daten/plan";
+import {
+  aufMontag,
+  kuerzlicheRezepte,
+  leererPlan,
+  OHNE_GERICHT,
+  plusTage,
+  standardWocheAb,
+  tageAusVorlage,
+  usePlanKontext,
+} from "../daten/plan";
 import { begruendung, erzeugePlan, pruefePlan, tauscheTag } from "../logik/wochenplan";
 import { WOCHENTAGE, type PlanTag, type Wochenplan } from "../types/persoenlich";
 import type { Rezept, SammlungsEintrag } from "../types/rezept";
@@ -86,7 +96,7 @@ function ErsterPlan({ rezepte }: { rezepte: Rezept[] }) {
 
 // ---------- Plan anzeigen und anpassen ----------
 
-type Auswahl = { art: "rezept" | "beilage"; index: number } | null;
+type Auswahl = { art: "rezept" | "beilage" | "eigenes"; index: number } | null;
 
 function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte: Rezept[]; sammlungen: SammlungsEintrag[] }) {
   const planAendern = useSpeicher((s) => s.planAendern);
@@ -131,7 +141,12 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
     const a = Number(String(e.active.id).slice(4));
     const b = Number(String(e.over.id).slice(4));
     // Gericht, Beilage und Sperre wandern mit – Personen und Zeitlimit bleiben beim Tag
-    const gericht = (t: PlanTag) => ({ rezeptId: t.rezeptId, beilageId: t.beilageId, gesperrt: t.gesperrt });
+    const gericht = (t: PlanTag) => ({
+      rezeptId: t.rezeptId,
+      eigenesGericht: t.eigenesGericht,
+      beilageId: t.beilageId,
+      gesperrt: t.gesperrt,
+    });
     const tage = [...plan.tage];
     tage[a] = { ...plan.tage[a], ...gericht(plan.tage[b]) };
     tage[b] = { ...plan.tage[b], ...gericht(plan.tage[a]) };
@@ -172,8 +187,8 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
           </button>
         )}
       </div>
-      {plan.tage.some((t) => t.gesperrt) && (
-        <p className={styles.klein}>Gesperrte Tage (Schloss) bleiben beim Neu-Vorschlagen, wie sie sind.</p>
+      {plan.tage.some((t) => t.geplant && (t.gesperrt || t.eigenesGericht)) && (
+        <p className={styles.klein}>Gesperrte Tage (Schloss) und eigene Gerichte bleiben beim Neu-Vorschlagen, wie sie sind.</p>
       )}
 
       <DndContext sensors={sensoren} onDragEnd={beimAblegen}>
@@ -189,9 +204,10 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
               meldung={meldungen[i]}
               onTauschen={() => tauschen(i)}
               onAuswaehlen={() => setAuswahl({ art: "rezept", index: i })}
+              onEigenes={() => setAuswahl({ art: "eigenes", index: i })}
               onBeilage={() => setAuswahl({ art: "beilage", index: i })}
               onBeilageEntfernen={() => aendereTag(i, { beilageId: undefined })}
-              onLeeren={() => aendereTag(i, { rezeptId: null, beilageId: undefined, gesperrt: false })}
+              onLeeren={() => aendereTag(i, OHNE_GERICHT)}
               onSperren={() => aendereTag(i, { gesperrt: !t.gesperrt })}
               onEinplanen={() => aendereTag(i, { geplant: true })}
             />
@@ -273,12 +289,43 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
         onSchliessen={() => setAuswahl(null)}
       >
         {auswahl && auswahlTag && (
-          <RezeptAuswahl
-            rezepte={rezepte}
-            zeitlimit={auswahlTag.zeitlimit}
-            imPlan={imPlan}
-            onWaehlen={(id) => {
-              aendereTag(auswahl.index, { rezeptId: id, beilageId: undefined });
+          <>
+            <button
+              type="button"
+              className={`knopf knopf-flach ${styles.eigenesKnopf}`}
+              onClick={() => setAuswahl({ art: "eigenes", index: auswahl.index })}
+            >
+              <NotebookPen size={18} aria-hidden="true" /> Nicht dabei? Eigenes Gericht eintragen
+            </button>
+            <RezeptAuswahl
+              rezepte={rezepte}
+              zeitlimit={auswahlTag.zeitlimit}
+              imPlan={imPlan}
+              onWaehlen={(id) => {
+                aendereTag(auswahl.index, { rezeptId: id, eigenesGericht: undefined, beilageId: undefined });
+                setAuswahl(null);
+              }}
+            />
+          </>
+        )}
+      </Dialog>
+
+      <Dialog
+        offen={auswahl?.art === "eigenes"}
+        titel={auswahl ? `Eigenes Gericht für ${WOCHENTAGE[auswahl.index]}` : ""}
+        onSchliessen={() => setAuswahl(null)}
+      >
+        {auswahl && auswahlTag && (
+          <EigenesGerichtFormular
+            gericht={auswahlTag.rezeptId ? undefined : auswahlTag.eigenesGericht}
+            onSpeichern={(gericht) => {
+              // Salat/Dip bleibt nur, wenn schon vorher ein eigenes Gericht da war
+              const bleibtBeilage = !auswahlTag.rezeptId && !!auswahlTag.eigenesGericht;
+              aendereTag(auswahl.index, {
+                rezeptId: null,
+                eigenesGericht: gericht,
+                ...(bleibtBeilage ? {} : { beilageId: undefined }),
+              });
               setAuswahl(null);
             }}
           />

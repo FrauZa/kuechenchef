@@ -5,7 +5,7 @@ import Ladezustand from "../komponenten/Ladezustand";
 import Dialog from "../komponenten/Dialog";
 import AbgleichStatus from "../komponenten/AbgleichStatus";
 import { useAktuellerPlan, useSpeicher } from "../daten/speicher";
-import { datumLang } from "../daten/plan";
+import { datumLang, leererPlan, standardWocheAb, tageAusVorlage } from "../daten/plan";
 import { kopiere, teile } from "../daten/zwischenablage";
 import { alsText, istAbgehakt, mengeGeaendert, type Posten } from "../logik/einkauf";
 import { useEinkaufsliste } from "../daten/einkauf";
@@ -26,13 +26,23 @@ export default function Einkauf() {
 
 function Inhalt({ rezepte, sammlungen }: { rezepte: Rezept[]; sammlungen: SammlungsEintrag[] }) {
   const plan = useAktuellerPlan();
+  const standardPersonen = useSpeicher((s) => s.einstellungen.standardPersonen);
+  const planHinzufuegen = useSpeicher((s) => s.planHinzufuegen);
+  const hinzufuegen = useSpeicher((s) => s.eigenenEintragHinzufuegen);
   if (!plan) {
+    // Ohne Plan: Beim ersten Eintrag einen leeren Plan für diese Woche anlegen – die Liste gehört immer zu einem Plan.
+    const ersterEintrag = (text: string) => {
+      const neu = leererPlan(standardWocheAb(), tageAusVorlage(standardPersonen));
+      planHinzufuegen(neu);
+      hinzufuegen(neu.id, text);
+    };
     return (
       <>
-        <p>Die Einkaufsliste entsteht aus deinem Wochenplan. Leg zuerst einen Plan an.</p>
-        <Link to="/wochenplan" className="knopf knopf-haupt">
+        <p>Die Einkaufsliste entsteht aus deinem Wochenplan. Leg zuerst einen Plan an – oder schreib gleich auf, was du brauchst.</p>
+        <Link to="/wochenplan" className={`knopf knopf-haupt ${styles.zumPlan}`}>
           <CalendarDays size={20} aria-hidden="true" /> Zum Wochenplan
         </Link>
+        <EintragFormular onEintragen={ersterEintrag} />
       </>
     );
   }
@@ -46,7 +56,6 @@ function Liste({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte: Rezep
   const eigenLoeschen = useSpeicher((s) => s.eigenenEintragLoeschen);
   const hakenEntfernen = useSpeicher((s) => s.einkaufHakenEntfernen);
 
-  const [neu, setNeu] = useState("");
   const [meldung, setMeldung] = useState("");
   const [textZumKopieren, setTextZumKopieren] = useState<string | null>(null);
 
@@ -59,14 +68,6 @@ function Liste({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte: Rezep
     setMeldung("");
     if (p.eigenId) eigenAbhaken(plan.id, p.eigenId, !erledigt(p));
     else abhaken(plan.id, p.schluessel, erledigt(p) ? null : p.mengenText);
-  };
-
-  const eintragen = (e: FormEvent) => {
-    e.preventDefault();
-    const text = neu.trim();
-    if (!text) return;
-    hinzufuegen(plan.id, text);
-    setNeu("");
   };
 
   const kopieren = async () => {
@@ -129,23 +130,7 @@ function Liste({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte: Rezep
         </p>
       )}
 
-      <form className={`${styles.eingabe} nicht-drucken`} onSubmit={eintragen}>
-        <label htmlFor="eigener-eintrag" className="unsichtbar">
-          Eigenen Eintrag hinzufügen
-        </label>
-        <input
-          id="eigener-eintrag"
-          type="text"
-          value={neu}
-          onChange={(e) => setNeu(e.target.value)}
-          placeholder="Noch etwas? z. B. Milch, Kaffee …"
-          enterKeyHint="done"
-          autoComplete="off"
-        />
-        <button type="submit" className="knopf knopf-haupt" disabled={!neu.trim()} aria-label="Hinzufügen">
-          <Plus size={20} aria-hidden="true" />
-        </button>
-      </form>
+      <EintragFormular onEintragen={(text) => hinzufuegen(plan.id, text)} />
 
       {liste.gerichte === 0 && !liste.gruppen.length && (
         <p className="leise">Dein Wochenplan hat noch keine Gerichte – sobald du welche einplanst, erscheinen hier die Zutaten.</p>
@@ -203,6 +188,37 @@ function Liste({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte: Rezep
         />
       </Dialog>
     </>
+  );
+}
+
+/** Eingabefeld für eigene Einträge ("Milch", "2 l Apfelsaft"). */
+function EintragFormular({ onEintragen }: { onEintragen: (text: string) => void }) {
+  const [neu, setNeu] = useState("");
+  const eintragen = (e: FormEvent) => {
+    e.preventDefault();
+    const text = neu.trim();
+    if (!text) return;
+    onEintragen(text);
+    setNeu("");
+  };
+  return (
+    <form className={`${styles.eingabe} nicht-drucken`} onSubmit={eintragen}>
+      <label htmlFor="eigener-eintrag" className="unsichtbar">
+        Eigenen Eintrag hinzufügen
+      </label>
+      <input
+        id="eigener-eintrag"
+        type="text"
+        value={neu}
+        onChange={(e) => setNeu(e.target.value)}
+        placeholder="Noch etwas? z. B. Milch, Kaffee …"
+        enterKeyHint="done"
+        autoComplete="off"
+      />
+      <button type="submit" className="knopf knopf-haupt" disabled={!neu.trim()} aria-label="Hinzufügen">
+        <Plus size={20} aria-hidden="true" />
+      </button>
+    </form>
   );
 }
 

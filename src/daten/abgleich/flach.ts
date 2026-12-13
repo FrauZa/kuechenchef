@@ -42,6 +42,7 @@ const tagWert = (t: PlanTag) => ({
   personen: t.personen,
   zeitlimit: t.zeitlimit,
   rezeptId: t.rezeptId,
+  ...(t.eigenesGericht ? { eigenesGericht: { titel: t.eigenesGericht.titel, zutaten: t.eigenesGericht.zutaten } } : {}),
   gesperrt: t.gesperrt,
   ...(t.beilageId ? { beilageId: t.beilageId } : {}),
 });

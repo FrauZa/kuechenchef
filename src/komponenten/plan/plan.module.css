@@ -342,3 +342,52 @@
 .schonDa {
   color: var(--mittel-text);
 }
+
+/* ---------- Eigenes Gericht ---------- */
+.eigenesFormular {
+  display: grid;
+  gap: 14px;
+}
+
+.eigenesFormular label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.eigenesFormular label .leise {
+  font-weight: 400;
+}
+
+.eigenesFormular input,
+.eigenesFormular textarea {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 10px 12px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.eigenesFormular textarea {
+  resize: vertical;
+}
+
+.gerichtKnopf {
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+}
+
+.eigenMarke {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}

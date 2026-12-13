@@ -16,6 +16,7 @@
  *   letztePlaene  Rezepte aus den letzten `letztePlaeneMeiden` Plänen möglichst nicht wiederholen.
  *
  *   Immer: „Brot & Backen“ kommt nie in den Plan.
+ *   Eigene Gerichte (nicht aus den Rezepten) bleiben beim Neu-Vorschlagen stehen – wie gesperrte Tage.
  *
  * Kurze Pläne: Bei wenigen geplanten Tagen gelten die Mindestanzahlen anteilig
  * (vegetarisch: höchstens 1 je 3 Tage, Fisch: höchstens 1 je 4 Tage). Wer nur 2 Tage plant,
@@ -152,7 +153,8 @@ function verletzteRegeln(
 // ---------- Generator ----------
 
 export interface ErzeugenOptionen {
-  /** Nur diese Tage (Index 0–6) neu füllen. Standard: alle geplanten, nicht gesperrten Tage. */
+  /** Nur diese Tage (Index 0–6) neu füllen. Standard: alle geplanten Tage, die nicht gesperrt sind
+   *  und kein eigenes Gericht haben. */
   nurTage?: number[];
   /** Diese Rezepte nicht wählen (z. B. beim Tauschen das bisherige). */
   ausschliessen?: string[];
@@ -181,7 +183,11 @@ export function erzeugePlan(tage: PlanTag[], ctx: PlanKontext, optionen: Erzeuge
 
   const offen = tage
     .map((_, i) => i)
-    .filter((i) => tage[i].geplant && (optionen.nurTage ? optionen.nurTage.includes(i) : !tage[i].gesperrt));
+    .filter(
+      (i) =>
+        tage[i].geplant &&
+        (optionen.nurTage ? optionen.nurTage.includes(i) : !tage[i].gesperrt && !tage[i].eigenesGericht),
+    );
 
   const fest: (Rezept | null)[] = tage.map((t, i) =>
     t.geplant && !offen.includes(i) && t.rezeptId ? (nachId.get(t.rezeptId) ?? null) : null,
@@ -197,13 +203,15 @@ export function erzeugePlan(tage: PlanTag[], ctx: PlanKontext, optionen: Erzeuge
       const belegung = versuche(offen, fest, tage, auswahl, ctx, gelockert, mindest, zufall);
       if (belegung) {
         return tage.map((t, i) =>
-          offen.includes(i) ? { ...t, rezeptId: belegung[i]?.id ?? null, beilageId: undefined } : t,
+          offen.includes(i) ? { ...t, rezeptId: belegung[i]?.id ?? null, beilageId: undefined, eigenesGericht: undefined } : t,
         );
       }
     }
   }
   // Nicht einmal ohne Regeln möglich (z. B. keine Rezepte vorhanden): offene Tage leeren
-  return tage.map((t, i) => (offen.includes(i) ? { ...t, rezeptId: null, beilageId: undefined } : t));
+  return tage.map((t, i) =>
+    offen.includes(i) ? { ...t, rezeptId: null, beilageId: undefined, eigenesGericht: undefined } : t,
+  );
 }
 
 /** Ein zufälliger Versuch. Gibt die Belegung zurück oder null, wenn ein Tag nicht zu füllen war. */

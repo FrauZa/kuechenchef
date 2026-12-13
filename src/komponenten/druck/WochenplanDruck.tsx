@@ -38,18 +38,19 @@ export default function WochenplanDruck({ plan, rezepte, sammlungen, einkauf }: 
         <tbody>
           {plan.tage.map((t, i) => {
             const r = t.geplant && t.rezeptId ? rezeptNachId.get(t.rezeptId) : undefined;
-            const beilage = r && t.beilageId ? beilageNachId.get(t.beilageId) : undefined;
+            const titel = r?.titel ?? (t.geplant ? t.eigenesGericht?.titel : undefined);
+            const beilage = titel && t.beilageId ? beilageNachId.get(t.beilageId) : undefined;
             return (
-              <tr key={i} className={r ? undefined : styles.frei}>
+              <tr key={i} className={titel ? undefined : styles.frei}>
                 <td>
                   <strong>{WOCHENTAGE[i]}</strong>
                   <br />
                   {tagesDatum(plan.wocheAb, i)}
                 </td>
                 <td>
-                  {r ? (
+                  {titel ? (
                     <>
-                      <span className={styles.gericht}>{r.titel}</span>
+                      <span className={styles.gericht}>{titel}</span>
                       {beilage && <span className={styles.beilage}>+ {beilage.name}</span>}
                     </>
                   ) : t.geplant ? (
@@ -58,8 +59,8 @@ export default function WochenplanDruck({ plan, rezepte, sammlungen, einkauf }: 
                     "–"
                   )}
                 </td>
-                <td className={styles.zahl}>{r ? zeitText(r) : ""}</td>
-                <td className={styles.zahl}>{r ? t.personen : ""}</td>
+                <td className={styles.zahl}>{r ? zeitText(r) : titel ? "–" : ""}</td>
+                <td className={styles.zahl}>{titel ? t.personen : ""}</td>
               </tr>
             );
           })}

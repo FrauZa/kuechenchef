@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bereinigeDaten, erstelleSicherung, leseSicherung, sicherungsDateiname } from "./sicherung";
+import { bereinigeDaten, bereinigeTag, erstelleSicherung, leseSicherung, sicherungsDateiname } from "./sicherung";
 import { leerePersoenlicheDaten, STANDARD_EINSTELLUNGEN } from "./standardwerte";
 import type { PersoenlicheDaten } from "../types/persoenlich";
 
@@ -81,5 +81,21 @@ describe("bereinigeDaten", () => {
     expect(d.aktuellerPlanId).toBe("p1");
     expect(Object.keys(d.einkaufslisten)).toEqual(["p1"]);
     expect(d.einkaufslisten.p1).toEqual({ abgehakt: {}, eigene: [] });
+  });
+});
+
+describe("bereinigeTag – eigene Gerichte", () => {
+  const basis = { geplant: true, personen: 2, zeitlimit: null, rezeptId: null, gesperrt: false };
+
+  it("behält Namen und Zutaten (ohne Leerzeilen)", () => {
+    const t = bereinigeTag({ ...basis, eigenesGericht: { titel: " Gulasch ", zutaten: ["Rind", " ", 3, "Paprika "] } }, 1);
+    expect(t.eigenesGericht).toEqual({ titel: "Gulasch", zutaten: ["Rind", "Paprika"] });
+  });
+
+  it("ohne Namen oder neben einem Rezept fällt es weg", () => {
+    expect(bereinigeTag({ ...basis, eigenesGericht: { titel: "  ", zutaten: [] } }, 1)).not.toHaveProperty("eigenesGericht");
+    expect(bereinigeTag({ ...basis, rezeptId: "r1", eigenesGericht: { titel: "X", zutaten: [] } }, 1)).not.toHaveProperty(
+      "eigenesGericht",
+    );
   });
 });

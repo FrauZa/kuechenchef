@@ -1,6 +1,7 @@
 import type {
   Bewertung,
   DauerGruppe,
+  EigenesGericht,
   Einkaufsliste,
   Einstellungen,
   PersoenlicheDaten,
@@ -84,16 +85,38 @@ export function bereinigeEinstellungen(x: unknown): Einstellungen {
   };
 }
 
+/** Längster Name / längste Zutatenzeile eines eigenen Gerichts und höchstens so viele Zutaten. */
+export const MAX_EIGENER_TEXT = 120;
+export const MAX_EIGENE_ZUTATEN = 40;
+
+/** Eigenes Gericht mit Namen, sonst null. Leere Zutatenzeilen fallen weg. */
+export function bereinigeEigenesGericht(x: unknown): EigenesGericht | null {
+  if (!istObjekt(x) || typeof x.titel !== "string") return null;
+  const titel = x.titel.trim().slice(0, MAX_EIGENER_TEXT);
+  if (!titel) return null;
+  const zutaten = Array.isArray(x.zutaten)
+    ? x.zutaten
+        .filter((z): z is string => typeof z === "string")
+        .map((z) => z.trim().slice(0, MAX_EIGENER_TEXT))
+        .filter(Boolean)
+        .slice(0, MAX_EIGENE_ZUTATEN)
+    : [];
+  return { titel, zutaten };
+}
+
 const ZEITLIMITS: (DauerGruppe | null)[] = ["schnell", "mittel", "lang", null];
 
 export function bereinigeTag(x: unknown, i: number): PlanTag {
   const t = istObjekt(x) ? x : {};
+  const rezeptId = typeof t.rezeptId === "string" ? t.rezeptId : null;
+  const eigenesGericht = rezeptId ? null : bereinigeEigenesGericht(t.eigenesGericht);
   return {
     wochentag: i as PlanTag["wochentag"],
     geplant: t.geplant === true,
     personen: zahl(t.personen, GRENZEN.standardPersonen, STANDARD_EINSTELLUNGEN.standardPersonen),
     zeitlimit: ZEITLIMITS.includes(t.zeitlimit as DauerGruppe) ? (t.zeitlimit as DauerGruppe) : null,
-    rezeptId: typeof t.rezeptId === "string" ? t.rezeptId : null,
+    rezeptId,
+    ...(eigenesGericht ? { eigenesGericht } : {}),
     gesperrt: t.gesperrt === true,
     ...(typeof t.beilageId === "string" ? { beilageId: t.beilageId } : {}),
   };

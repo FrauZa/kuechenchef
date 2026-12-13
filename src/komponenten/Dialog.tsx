@@ -12,6 +12,10 @@ interface Props {
 /** Auswahlfenster, auf dem Handy als Blatt von unten. Schließen mit ✕, Esc oder Tipp daneben. */
 export default function Dialog({ offen, titel, onSchliessen, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Aktueller Stand von "offen" – das close-Ereignis kommt verzögert. Wurde das Fenster selbst
+  // zugemacht (z. B. beim Wechsel in ein anderes Fenster), darf es den Wechsel nicht rückgängig machen.
+  const offenRef = useRef(offen);
+  offenRef.current = offen;
 
   useEffect(() => {
     const d = ref.current;
@@ -24,7 +28,9 @@ export default function Dialog({ offen, titel, onSchliessen, children }: Props) 
     <dialog
       ref={ref}
       className={styles.dialog}
-      onClose={onSchliessen}
+      onClose={() => {
+        if (offenRef.current) onSchliessen(); // nur, wenn Esc o. Ä. das Fenster geschlossen hat
+      }}
       onClick={(e) => {
         if (e.target === ref.current) onSchliessen(); // Tipp auf den Hintergrund
       }}

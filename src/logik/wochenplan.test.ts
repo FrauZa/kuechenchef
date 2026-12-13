@@ -274,3 +274,25 @@ describe("begruendung", () => {
     );
   });
 });
+
+describe("Eigene Gerichte (nicht aus den Rezepten)", () => {
+  const rezepte = sammlung();
+  const gulasch = { titel: "Omas Gulasch", zutaten: ["Rindergulasch"] };
+
+  it("bleiben beim Neu-Vorschlagen stehen", () => {
+    const tage = woche();
+    tage[2] = { ...tage[2], eigenesGericht: gulasch };
+    const neu = erzeugePlan(tage, kontext(rezepte, 5));
+    expect(neu[2].eigenesGericht).toEqual(gulasch);
+    expect(neu[2].rezeptId).toBeNull();
+    expect(neu.filter((t) => t.rezeptId).length).toBe(6);
+  });
+
+  it("„Vorschlagen“ für genau diesen Tag ersetzt das eigene Gericht durch ein Rezept", () => {
+    const tage = woche();
+    tage[2] = { ...tage[2], eigenesGericht: gulasch };
+    const neu = tauscheTag(tage, 2, kontext(rezepte, 5))!;
+    expect(neu[2].rezeptId).not.toBeNull();
+    expect(neu[2].eigenesGericht).toBeUndefined();
+  });
+});

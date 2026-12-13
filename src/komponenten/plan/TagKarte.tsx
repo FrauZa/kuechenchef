@@ -1,6 +1,20 @@
 import { Link } from "react-router";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
-import { CalendarPlus, Eraser, GripVertical, ListPlus, Lock, LockOpen, Salad, Shuffle, Sparkles, Users, X } from "lucide-react";
+import {
+  CalendarPlus,
+  Eraser,
+  GripVertical,
+  ListPlus,
+  Lock,
+  LockOpen,
+  NotebookPen,
+  Pencil,
+  Salad,
+  Shuffle,
+  Sparkles,
+  Users,
+  X,
+} from "lucide-react";
 import type { Rezept, SammlungsEintrag } from "../../types/rezept";
 import { WOCHENTAGE, type PlanTag } from "../../types/persoenlich";
 import { tagesDatum } from "../../daten/plan";
@@ -18,6 +32,8 @@ interface Props {
   meldung?: string;
   onTauschen: () => void;
   onAuswaehlen: () => void;
+  /** Eigenes Gericht eintragen oder bearbeiten */
+  onEigenes: () => void;
   onBeilage: () => void;
   onBeilageEntfernen: () => void;
   onLeeren: () => void;
@@ -27,9 +43,10 @@ interface Props {
 
 export default function TagKarte(p: Props) {
   const { index, tag, rezept } = p;
+  const eigenes = !rezept ? tag.eigenesGericht : undefined;
   const grenzen = useSpeicher((s) => s.einstellungen.dauer);
   const id = `tag-${index}`;
-  const ziehbar = tag.geplant && !!rezept;
+  const ziehbar = tag.geplant && (!!rezept || !!eigenes);
   const drag = useDraggable({ id, disabled: !ziehbar });
   const drop = useDroppable({ id, disabled: !tag.geplant });
 
@@ -83,7 +100,7 @@ export default function TagKarte(p: Props) {
               onClick={p.onSperren}
               aria-pressed={tag.gesperrt}
               aria-label={tag.gesperrt ? `${WOCHENTAGE[index]} entsperren` : `${WOCHENTAGE[index]} sperren – bleibt bei „Neu vorschlagen“`}
-              disabled={!rezept}
+              disabled={!rezept && !eigenes}
             >
               {tag.gesperrt ? <Lock size={20} aria-hidden="true" /> : <LockOpen size={20} aria-hidden="true" />}
             </button>
@@ -137,13 +154,56 @@ export default function TagKarte(p: Props) {
         </>
       )}
 
-      {tag.geplant && !rezept && (
+      {tag.geplant && eigenes && (
+        <>
+          <div className={styles.tagInhalt}>
+            <button type="button" className={`${styles.gericht} ${styles.gerichtKnopf}`} onClick={p.onEigenes}>
+              {eigenes.titel}
+            </button>
+            <div className={styles.gerichtMeta}>
+              <span className={styles.eigenMarke}>
+                <NotebookPen size={15} aria-hidden="true" /> eigenes Gericht
+                {eigenes.zutaten.length > 0 &&
+                  ` · ${eigenes.zutaten.length} ${eigenes.zutaten.length === 1 ? "Zutat" : "Zutaten"} auf der Einkaufsliste`}
+              </span>
+            </div>
+            {p.beilage && (
+              <div className={styles.beilage}>
+                <Salad size={16} aria-hidden="true" />
+                <Link to={`/sammlung/${p.beilage.id}?p=${tag.personen}`}>{p.beilage.name}</Link>
+                <button type="button" className={styles.beilageWeg} onClick={p.onBeilageEntfernen} aria-label={`${p.beilage.name} entfernen`}>
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
+          <div className={styles.aktionen}>
+            <button type="button" onClick={p.onEigenes} disabled={tag.gesperrt}>
+              <Pencil size={18} aria-hidden="true" /> Bearbeiten
+            </button>
+            <button type="button" onClick={p.onAuswaehlen} disabled={tag.gesperrt}>
+              <ListPlus size={18} aria-hidden="true" /> Rezept
+            </button>
+            <button type="button" onClick={p.onBeilage}>
+              <Salad size={18} aria-hidden="true" /> Salat/Dip
+            </button>
+            <button type="button" onClick={p.onLeeren} disabled={tag.gesperrt}>
+              <Eraser size={18} aria-hidden="true" /> Leeren
+            </button>
+          </div>
+        </>
+      )}
+
+      {tag.geplant && !rezept && !eigenes && (
         <div className={styles.aktionen}>
           <button type="button" onClick={p.onTauschen}>
             <Sparkles size={18} aria-hidden="true" /> Vorschlagen
           </button>
           <button type="button" onClick={p.onAuswaehlen}>
             <ListPlus size={18} aria-hidden="true" /> Auswählen
+          </button>
+          <button type="button" onClick={p.onEigenes}>
+            <NotebookPen size={18} aria-hidden="true" /> Eigenes
           </button>
         </div>
       )}

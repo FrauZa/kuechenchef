@@ -164,3 +164,7 @@
   margin: 0;
   accent-color: var(--akzent);
 }
+
+.eigenesKnopf {
+  margin-bottom: 12px;
+}

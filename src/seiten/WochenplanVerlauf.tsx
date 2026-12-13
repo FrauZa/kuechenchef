@@ -49,10 +49,10 @@ function Liste({ rezepte }: { rezepte: Rezept[] }) {
           <span className={styles.klein}>erstellt am {datumLang(p.erstelltAm)}</span>
           <ol>
             {p.tage.map((t, i) =>
-              t.geplant && t.rezeptId ? (
+              t.geplant && (t.rezeptId || t.eigenesGericht) ? (
                 <li key={i}>
                   <span className={styles.verlaufTag}>{WOCHENTAGE[i].slice(0, 2)}</span>
-                  {titel.get(t.rezeptId) ?? "(Rezept nicht mehr vorhanden)"}
+                  {t.rezeptId ? (titel.get(t.rezeptId) ?? "(Rezept nicht mehr vorhanden)") : t.eigenesGericht!.titel}
                 </li>
               ) : null,
             )}

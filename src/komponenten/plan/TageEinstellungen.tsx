@@ -2,6 +2,7 @@ import { Minus, Plus } from "lucide-react";
 import { WOCHENTAGE, type DauerGruppe, type PlanTag } from "../../types/persoenlich";
 import { PERSONEN_MAX, PERSONEN_MIN } from "../../daten/standardwerte";
 import { useSpeicher } from "../../daten/speicher";
+import { OHNE_GERICHT } from "../../daten/plan";
 import styles from "./plan.module.css";
 
 interface Props {
@@ -39,7 +40,7 @@ export default function TageEinstellungen({ tage, onAendern }: Props) {
                 ? tage[i].geplant
                   ? null
                   : { geplant: true }
-                : { geplant: false, rezeptId: null, beilageId: undefined, gesperrt: false },
+                : { geplant: false, ...OHNE_GERICHT },
             )
           }
         >
@@ -55,7 +56,7 @@ export default function TageEinstellungen({ tage, onAendern }: Props) {
                 type="checkbox"
                 checked={t.geplant}
                 onChange={(e) =>
-                  onAendern(i, e.target.checked ? { geplant: true } : { geplant: false, rezeptId: null, beilageId: undefined, gesperrt: false })
+                  onAendern(i, e.target.checked ? { geplant: true } : { geplant: false, ...OHNE_GERICHT })
                 }
               />
               {WOCHENTAGE[i].slice(0, 2)}

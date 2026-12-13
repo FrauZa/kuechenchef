@@ -15,6 +15,8 @@ import { berechneMenge, formatiereZahl, rundeMenge } from "./mengen";
  * - Basiszutaten (im Rezept mit * markiert, dazu Salz, Pfeffer, Öl) stehen getrennt
  *   unter „Vorrat prüfen“. Wasser kommt nicht auf die Liste.
  * - Gruppen kommen aus config/einkauf-gruppen.json (Stichwörter, siehe `gruppeFuer`).
+ * - Eigene Gerichte im Plan (nicht aus den Rezepten) bringen ihre Zutatenzeilen so mit,
+ *   wie sie eingetragen wurden – gleiche Zeilen an mehreren Tagen werden zu einer.
  */
 
 export interface GruppenConfig {
@@ -178,8 +180,8 @@ function gerichteAusPlan(
   const gerichte: Gericht[] = [];
   tage.forEach((t) => {
     const tag = t.wochentag;
-    if (!t.geplant || !t.rezeptId) return;
-    const r = rezepte.get(t.rezeptId);
+    if (!t.geplant || (!t.rezeptId && !t.eigenesGericht)) return;
+    const r = t.rezeptId ? rezepte.get(t.rezeptId) : undefined;
     if (r) gerichte.push({ ...r, ziel: r.mengenArt === "faktor" ? 1 : t.personen, tag });
     const b = t.beilageId ? sammlungen.get(t.beilageId) : undefined;
     if (b) gerichte.push({ ...b, ziel: t.personen, tag });
@@ -233,6 +235,15 @@ export function berechneEinkauf(
     }
   }
 
+  // Eigene Gerichte: Zutatenzeilen wie eingetragen
+  const eigeneGerichte = tage.filter((t) => t.geplant && t.eigenesGericht && !t.rezeptId);
+  for (const t of eigeneGerichte) {
+    for (const zeile of t.eigenesGericht!.zutaten) {
+      const text = zeile.trim();
+      if (text) posten(einkauf, text, `gericht:${normal(text)}`, t.wochentag);
+    }
+  }
+
   for (const e of eigene) {
     einkauf.set(`eigen:${e.id}`, {
       schluessel: `eigen:${e.id}`,
@@ -257,7 +268,7 @@ export function berechneEinkauf(
     .map((name) => ({ name, posten: alle.filter((p) => p.gruppe === name) }))
     .filter((g) => g.posten.length > 0);
 
-  return { gruppen, vorrat: sortiert(vorrat.values()), gerichte: gerichte.length };
+  return { gruppen, vorrat: sortiert(vorrat.values()), gerichte: gerichte.length + eigeneGerichte.length };
 }
 
 // ---------- Haken ----------

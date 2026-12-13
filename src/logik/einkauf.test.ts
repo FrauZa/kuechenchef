@@ -193,3 +193,60 @@ describe("Haken und Text", () => {
     expect(text).toBe("Einkaufsliste\n\nObst & Gemüse\n• Zwiebel – 2 Stück\n\nVorrat prüfen: Salz");
   });
 });
+
+describe("Eigene Gerichte im Plan", () => {
+  const r = rezept("r", [z("Zwiebel", 1, "Stück")]);
+
+  it("bringen ihre Zutatenzeilen mit – gleiche Zeilen an mehreren Tagen werden zu einer", () => {
+    const liste = berechneEinkauf(
+      woche(
+        tag(0, "r", 2),
+        tag(1, null, 2, { eigenesGericht: { titel: "Gulasch", zutaten: ["500 g Rindergulasch", "Paprika "] } }),
+        tag(3, null, 2, { eigenesGericht: { titel: "Pizza", zutaten: ["paprika", ""] } }),
+        tag(4, null, 2, { eigenesGericht: { titel: "Reste essen", zutaten: [] } }),
+      ),
+      karte(r),
+      new Map(),
+      config,
+    );
+    const alle = liste.gruppen.flatMap((g) => g.posten);
+    expect(alle.map((p) => p.name).sort()).toEqual(["500 g Rindergulasch", "Paprika", "Zwiebel"]);
+    const paprika = alle.find((p) => p.name === "Paprika")!;
+    expect(paprika.tage).toEqual([1, 3]);
+    expect(paprika.mengenText).toBe("");
+    expect(liste.gerichte).toBe(4);
+  });
+
+  it("nicht geplante Tage zählen nicht", () => {
+    const liste = berechneEinkauf(
+      woche(tag(1, null, 2, { geplant: false, eigenesGericht: { titel: "Gulasch", zutaten: ["Rindergulasch"] } })),
+      new Map(),
+      new Map(),
+      config,
+    );
+    expect(liste.gruppen).toEqual([]);
+    expect(liste.gerichte).toBe(0);
+  });
+
+  it("Salat/Dip zu einem eigenen Gericht kommt mit auf die Liste", () => {
+    const dip = { id: "dip", name: "Dip", zutaten: [z("Quark", 100)], basiszutaten: [] } as unknown as SammlungsEintrag;
+    const liste = berechneEinkauf(
+      woche(tag(1, null, 2, { eigenesGericht: { titel: "Grillen", zutaten: [] }, beilageId: "dip" })),
+      new Map(),
+      karte(dip),
+      config,
+    );
+    expect(liste.gruppen.flatMap((g) => g.posten).map((p) => p.name)).toEqual(["Quark"]);
+  });
+
+  it("Haken bei Zutaten eigener Gerichte", () => {
+    const liste = berechneEinkauf(
+      woche(tag(1, null, 2, { eigenesGericht: { titel: "Gulasch", zutaten: ["Rindergulasch"] } })),
+      new Map(),
+      new Map(),
+      config,
+    );
+    const p = liste.gruppen[0].posten[0];
+    expect(istAbgehakt(p, { abgehakt: { [p.schluessel]: p.mengenText }, eigene: [] })).toBe(true);
+  });
+});

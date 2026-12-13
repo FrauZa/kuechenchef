@@ -51,6 +51,13 @@ export interface Einstellungen {
   design: "system" | "hell" | "dunkel";
 }
 
+/** Ein Gericht, das nicht in den Rezepten steht, z. B. "Pizza bestellen" oder "Omas Gulasch". */
+export interface EigenesGericht {
+  titel: string;
+  /** Optional: Zutaten für die Einkaufsliste, je Eintrag eine Zeile ("500 g Rinderhack"). */
+  zutaten: string[];
+}
+
 export interface PlanTag {
   wochentag: Wochentag;
   /** Ist dieser Tag angehakt (soll geplant werden)? */
@@ -59,6 +66,8 @@ export interface PlanTag {
   /** Höchste erlaubte Dauer-Gruppe an diesem Tag, null = egal. */
   zeitlimit: DauerGruppe | null;
   rezeptId: string | null;
+  /** Statt eines Rezepts: ein selbst eingetragenes Gericht (dann ist rezeptId null). */
+  eigenesGericht?: EigenesGericht;
   /** Gesperrt: "Neu vorschlagen" ändert diesen Tag nicht. */
   gesperrt: boolean;
   /** Optional dazugelegter Salat oder Dip (ID eines Sammlungseintrags). */
