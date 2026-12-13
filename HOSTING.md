@@ -166,11 +166,11 @@ Danach liegt alles im Ordner **`nas-paket/kuechenchef`**:
 
 ### 2. Passwort festlegen
 
-Öffne `nas-paket/kuechenchef/docker-compose.yml` in VS Code. Ersetze `HIER-EUER-PASSWORT` durch euer gemeinsames Passwort. Es muss **mindestens 8 Zeichen** haben.
+Öffne `nas-paket/kuechenchef/docker-compose.yml` in VS Code. Ersetze in der Zeile `KUECHENCHEF_PASSWORT: "HIER-EUER-PASSWORT"` den Platzhalter durch euer gemeinsames Passwort. Die Anführungszeichen bleiben stehen.
 
-```yaml
-      KUECHENCHEF_PASSWORT: "Pfannkuchen-am-Sonntag"
-```
+- Es muss **mindestens 8 Zeichen** haben. Besser sind 12 oder mehr, z. B. mehrere zufällige Wörter.
+- Nimm kein Passwort, das ihr schon anderswo verwendet.
+- Schreib das echte Passwort **nirgends sonst ins Projekt**, auch nicht in diese Anleitung.
 
 Das Passwort steht nur in dieser Datei und auf der Synology. Es landet nicht in Git, weil der Ordner `nas-paket` ausgenommen ist.
 
