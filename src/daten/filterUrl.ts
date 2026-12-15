@@ -18,6 +18,7 @@ export function filterAusUrl(p: URLSearchParams): RezeptFilter {
     kategorien: p.getAll("kat"),
     dauer: p.getAll("dauer").filter((d): d is DauerGruppe => DAUER.includes(d as DauerGruppe)),
     nurFavoriten: p.get("fav") === "1",
+    nurNeue: p.get("neu") === "1",
     nurVegetarisch: p.get("veg") === "1",
     sortierung: SORTIERUNGEN.some((s) => s.wert === sort) ? sort! : LEERER_FILTER.sortierung,
   };
@@ -29,6 +30,7 @@ export function filterZuUrl(f: RezeptFilter): URLSearchParams {
   for (const k of f.kategorien) p.append("kat", k);
   for (const d of f.dauer) p.append("dauer", d);
   if (f.nurFavoriten) p.set("fav", "1");
+  if (f.nurNeue) p.set("neu", "1");
   if (f.nurVegetarisch) p.set("veg", "1");
   if (f.sortierung !== LEERER_FILTER.sortierung) p.set("sort", f.sortierung);
   return p;

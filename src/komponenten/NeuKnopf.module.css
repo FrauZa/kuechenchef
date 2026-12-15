@@ -1,0 +1,21 @@
+.knopf[aria-pressed="true"] {
+  background: var(--neu);
+  border-color: var(--neu);
+  color: var(--auf-neu);
+}
+
+/* Markiert wird aus dem runden Knopf ein Schild mit Text */
+.schild[aria-pressed="true"] {
+  width: auto;
+  gap: 6px;
+  padding: 0 14px 0 12px;
+  font-weight: 700;
+}
+
+.rund {
+  flex: none;
+}
+
+.text {
+  margin-top: 10px;
+}

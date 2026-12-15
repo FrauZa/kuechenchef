@@ -13,6 +13,8 @@
   --hinweis-text: #5c4710;
   --herz: #c2410c;
   --stern: #b7791f;
+  --neu: #6d28d9; /* Markierung „Neu – ausprobieren“ */
+  --auf-neu: #ffffff;
 
   /* Zeit-Abzeichen */
   --schnell-hg: #e3eeea;
@@ -48,6 +50,8 @@
     --hinweis-text: #f0dfb0;
     --herz: #fb923c;
     --stern: #f2c14e;
+    --neu: #c4b5fd;
+    --auf-neu: #1e1338;
     --schnell-hg: #1f3a32;
     --schnell-text: #a8d8c6;
     --mittel-hg: #3a3220;
@@ -74,6 +78,8 @@
   --hinweis-text: #f0dfb0;
   --herz: #fb923c;
   --stern: #f2c14e;
+  --neu: #c4b5fd;
+  --auf-neu: #1e1338;
   --schnell-hg: #1f3a32;
   --schnell-text: #a8d8c6;
   --mittel-hg: #3a3220;

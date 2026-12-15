@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpDown, Heart, Leaf, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpDown, Heart, Leaf, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import {
   anzahlAktiverFilter,
   gruppeVon,
@@ -46,6 +46,7 @@ export default function FilterLeiste({ filter, setFilter, kategorien }: Props) {
     })),
     ...filter.dauer.map((d) => ({ text: d, entfernen: () => setFilter({ dauer: filter.dauer.filter((x) => x !== d) }) })),
     ...(filter.nurFavoriten ? [{ text: "Favoriten", entfernen: () => setFilter({ nurFavoriten: false }) }] : []),
+    ...(filter.nurNeue ? [{ text: "Neu", entfernen: () => setFilter({ nurNeue: false }) }] : []),
     ...(filter.nurVegetarisch ? [{ text: "vegetarisch", entfernen: () => setFilter({ nurVegetarisch: false }) }] : []),
   ];
 
@@ -116,6 +117,14 @@ export default function FilterLeiste({ filter, setFilter, kategorien }: Props) {
                 onClick={() => setFilter({ nurFavoriten: !filter.nurFavoriten })}
               >
                 <Heart size={16} aria-hidden="true" /> Nur Favoriten
+              </button>
+              <button
+                type="button"
+                className="chip"
+                aria-pressed={filter.nurNeue}
+                onClick={() => setFilter({ nurNeue: !filter.nurNeue })}
+              >
+                <Sparkles size={16} aria-hidden="true" /> Nur neue zum Ausprobieren
               </button>
               <button
                 type="button"

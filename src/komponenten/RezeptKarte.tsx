@@ -4,14 +4,16 @@ import type { Rezept } from "../types/rezept";
 import { useSpeicher } from "../daten/speicher";
 import ZeitBadge from "./ZeitBadge";
 import FavoritKnopf from "./FavoritKnopf";
+import NeuKnopf from "./NeuKnopf";
 import styles from "./RezeptKarte.module.css";
 
 export default function RezeptKarte({ rezept }: { rezept: Rezept }) {
   const bewertung = useSpeicher((s) => s.bewertungen[rezept.id]);
+  const istNeu = useSpeicher((s) => s.ausprobieren.includes(rezept.id));
   const hatNotiz = useSpeicher((s) => rezept.id in s.notizen);
 
   return (
-    <article className={styles.karte}>
+    <article className={`${styles.karte} ${istNeu ? styles.neu : ""}`}>
       <Link to={`/rezept/${rezept.id}`} className={styles.link}>
         <h2 className={styles.titel}>{rezept.titel}</h2>
         <div className={styles.meta}>
@@ -41,7 +43,10 @@ export default function RezeptKarte({ rezept }: { rezept: Rezept }) {
           ))}
         </div>
       </Link>
-      <FavoritKnopf id={rezept.id} titel={rezept.titel} className={styles.herz} />
+      <div className={styles.knoepfe}>
+        <NeuKnopf id={rezept.id} titel={rezept.titel} art="rund" />
+        <FavoritKnopf id={rezept.id} titel={rezept.titel} />
+      </div>
     </article>
   );
 }

@@ -3,6 +3,7 @@ import { ChefHat } from "lucide-react";
 import Ladezustand from "../komponenten/Ladezustand";
 import ZeitBadge from "../komponenten/ZeitBadge";
 import FavoritKnopf from "../komponenten/FavoritKnopf";
+import NeuKnopf from "../komponenten/NeuKnopf";
 import DruckKnopf from "../komponenten/DruckKnopf";
 import { formatiereZahl } from "../logik/mengen";
 import ZurueckKnopf from "../komponenten/ZurueckKnopf";
@@ -66,6 +67,7 @@ function Inhalt({ rezept, sammlungen }: { rezept: Rezept; sammlungen: SammlungsE
       </div>
       {zeitDetail && <p className={styles.zeitDetail}>{zeitDetail}</p>}
 
+      <NeuKnopf id={rezept.id} titel={rezept.titel} art="text" />
       <div className="nicht-drucken">
         <Bewertung id={rezept.id} />
       </div>

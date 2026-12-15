@@ -16,6 +16,7 @@ import {
  *
  *   einstellungen              → { standardPersonen, dauer, planRegeln }  (Hell/Dunkel bleibt pro Gerät)
  *   favorit:<id>               → true
+ *   ausprobieren:<id>          → true  (Markierung „Neu“)
  *   bewertung:<id>             → 1 … 5
  *   notiz:<id>                 → "weniger Salz"
  *   aktuellerPlan              → Plan-ID
@@ -66,6 +67,7 @@ export function flach(d: PersoenlicheDaten): Flach {
 
   setze("einstellungen", einstellungenWert(d));
   for (const id of d.favoriten) setze(`favorit:${id}`, true);
+  for (const id of d.ausprobieren) setze(`ausprobieren:${id}`, true);
   for (const [id, b] of Object.entries(d.bewertungen)) setze(`bewertung:${id}`, b);
   for (const [id, n] of Object.entries(d.notizen)) setze(`notiz:${id}`, n);
   if (d.aktuellerPlanId) setze("aktuellerPlan", d.aktuellerPlanId);
@@ -124,6 +126,12 @@ export function wendeAn(d: PersoenlicheDaten, aenderungen: Aenderung[]): Persoen
         if (wert === true) {
           if (!n.favoriten.includes(rest)) n.favoriten.push(rest);
         } else n.favoriten = n.favoriten.filter((f) => f !== rest);
+        break;
+
+      case "ausprobieren":
+        if (wert === true) {
+          if (!n.ausprobieren.includes(rest)) n.ausprobieren.push(rest);
+        } else n.ausprobieren = n.ausprobieren.filter((x) => x !== rest);
         break;
 
       case "bewertung": {

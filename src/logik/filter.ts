@@ -16,6 +16,8 @@ export interface RezeptFilter {
   kategorien: string[];
   dauer: DauerGruppe[];
   nurFavoriten: boolean;
+  /** Nur Rezepte mit der Markierung „Neu“ */
+  nurNeue: boolean;
   nurVegetarisch: boolean;
   sortierung: Sortierung;
 }
@@ -25,12 +27,14 @@ export const LEERER_FILTER: RezeptFilter = {
   kategorien: [],
   dauer: [],
   nurFavoriten: false,
+  nurNeue: false,
   nurVegetarisch: false,
   sortierung: "titel",
 };
 
 export interface FilterKontext {
   favoriten: string[];
+  ausprobieren: string[];
   bewertungen: Record<string, Bewertung>;
   grenzen: DauerGrenzen;
 }
@@ -78,6 +82,7 @@ function passtZuKategorien(rezept: Rezept, kategorien: string[]): boolean {
 export function filtereRezepte(rezepte: Rezept[], filter: RezeptFilter, kontext: FilterKontext): Rezept[] {
   return rezepte.filter((r) => {
     if (filter.nurFavoriten && !kontext.favoriten.includes(r.id)) return false;
+    if (filter.nurNeue && !kontext.ausprobieren.includes(r.id)) return false;
     if (filter.nurVegetarisch && !r.vegetarisch) return false;
     if (filter.dauer.length) {
       const gruppe = dauerGruppe(r.zeit.minuten, kontext.grenzen);
@@ -113,5 +118,11 @@ export function sortiereRezepte(rezepte: Rezept[], sortierung: Sortierung, konte
 
 /** Anzahl aktiver Filter (ohne Suche und Sortierung) – für das Abzeichen am Filter-Knopf. */
 export function anzahlAktiverFilter(filter: RezeptFilter): number {
-  return filter.kategorien.length + filter.dauer.length + Number(filter.nurFavoriten) + Number(filter.nurVegetarisch);
+  return (
+    filter.kategorien.length +
+    filter.dauer.length +
+    Number(filter.nurFavoriten) +
+    Number(filter.nurNeue) +
+    Number(filter.nurVegetarisch)
+  );
 }

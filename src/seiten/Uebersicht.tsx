@@ -25,6 +25,7 @@ export default function Uebersicht() {
 function Liste({ rezepte }: { rezepte: Rezept[] }) {
   const [filter, setFilter] = useRezeptFilter();
   const favoriten = useSpeicher((s) => s.favoriten);
+  const ausprobieren = useSpeicher((s) => s.ausprobieren);
   const bewertungen = useSpeicher((s) => s.bewertungen);
   const grenzen = useSpeicher((s) => s.einstellungen.dauer);
 
@@ -32,9 +33,9 @@ function Liste({ rezepte }: { rezepte: Rezept[] }) {
   const gross = datenquelle === "lokal";
   const kategorien = useMemo(() => kategorienMitAnzahl(rezepte), [rezepte]);
   const treffer = useMemo(() => {
-    const kontext = { favoriten, bewertungen, grenzen };
+    const kontext = { favoriten, ausprobieren, bewertungen, grenzen };
     return sortiereRezepte(filtereRezepte(rezepte, filter, kontext), filter.sortierung, kontext);
-  }, [rezepte, filter, favoriten, bewertungen, grenzen]);
+  }, [rezepte, filter, favoriten, ausprobieren, bewertungen, grenzen]);
 
   return (
     <>
@@ -55,6 +56,9 @@ function Liste({ rezepte }: { rezepte: Rezept[] }) {
           <p>Keine Rezepte gefunden.</p>
           {filter.nurFavoriten && !favoriten.length && (
             <p className="leise">Du hast noch keine Favoriten. Tippe bei einem Rezept auf das Herz.</p>
+          )}
+          {filter.nurNeue && !ausprobieren.length && (
+            <p className="leise">Du hast noch kein Rezept als neu markiert. Tippe bei einem Rezept auf die Sternchen.</p>
           )}
           <button type="button" className="knopf" onClick={() => setFilter({ ...LEERER_FILTER, sortierung: filter.sortierung })}>
             Suche und Filter zurücksetzen

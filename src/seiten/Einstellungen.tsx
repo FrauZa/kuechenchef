@@ -396,7 +396,7 @@ function Datensicherung() {
       hinweis={
         verbunden
           ? "Deine Daten liegen auch auf eurem Küchenchef-Server. Eine Sicherung als Datei schadet trotzdem nicht. Achtung: Wiederherstellen und Löschen gelten bei verbundenem Gerät für alle Geräte."
-          : "Favoriten, Bewertungen, Notizen, Wochenpläne, Einkaufslisten und Einstellungen sind nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen oder nach dem Löschen des Browserverlaufs wiederherstellen."
+          : "Favoriten, Neu-Markierungen, Bewertungen, Notizen, Wochenpläne, Einkaufslisten und Einstellungen sind nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen oder nach dem Löschen des Browserverlaufs wiederherstellen."
       }
     >
       <div className={styles.zeile}>
@@ -472,7 +472,7 @@ function Datensicherung() {
 
       <Dialog offen={loeschenFragen} titel="Alles löschen?" onSchliessen={() => setLoeschenFragen(false)}>
         <p>
-          Gelöscht werden alle Favoriten, Bewertungen, Notizen, Wochenpläne, Einkaufslisten und Einstellungen auf diesem
+          Gelöscht werden alle Favoriten, Neu-Markierungen, Bewertungen, Notizen, Wochenpläne, Einkaufslisten und Einstellungen auf diesem
           Gerät. Deine Rezepte selbst bleiben erhalten.
         </p>
         {verbunden && (

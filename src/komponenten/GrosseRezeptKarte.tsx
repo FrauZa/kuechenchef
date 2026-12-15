@@ -5,6 +5,7 @@ import { useSpeicher } from "../daten/speicher";
 import { dauerGruppe } from "../logik/dauer";
 import { kategorieIcon } from "./kategorieIcon";
 import FavoritKnopf from "./FavoritKnopf";
+import NeuKnopf from "./NeuKnopf";
 import styles from "./GrosseRezeptKarte.module.css";
 
 /**
@@ -14,12 +15,13 @@ import styles from "./GrosseRezeptKarte.module.css";
  */
 export default function GrosseRezeptKarte({ rezept }: { rezept: Rezept }) {
   const bewertung = useSpeicher((s) => s.bewertungen[rezept.id]);
+  const istNeu = useSpeicher((s) => s.ausprobieren.includes(rezept.id));
   const grenzen = useSpeicher((s) => s.einstellungen.dauer);
   const gruppe = dauerGruppe(rezept.zeit.minuten, grenzen);
   const Symbol = kategorieIcon(rezept.kategorien[0] ?? "");
 
   return (
-    <article className={styles.karte}>
+    <article className={`${styles.karte} ${istNeu ? styles.neu : ""}`}>
       <Link to={`/rezept/${rezept.id}`} className={styles.link}>
         <div className={styles.bild}>
           {rezept.bild ? (
@@ -49,6 +51,7 @@ export default function GrosseRezeptKarte({ rezept }: { rezept: Rezept }) {
           </div>
         </div>
       </Link>
+      <NeuKnopf id={rezept.id} titel={rezept.titel} art="schild" className={styles.neuKnopf} />
       <FavoritKnopf id={rezept.id} titel={rezept.titel} className={styles.herz} />
     </article>
   );

@@ -35,6 +35,7 @@ const rezepte = [
 
 const kontext: FilterKontext = {
   favoriten: ["rezept-03"],
+  ausprobieren: ["rezept-02", "rezept-05"],
   bewertungen: { "rezept-04": 5, "rezept-01": 3 },
   grenzen: { schnellBis: 20, mittelBis: 35 },
 };
@@ -64,6 +65,11 @@ describe("filtereRezepte", () => {
   it("Dauer-Gruppen, unbekannte Zeit fällt raus", () => {
     expect(filter({ dauer: ["schnell"] })).toEqual([3]);
     expect(filter({ dauer: ["mittel", "lang"] })).toEqual([1, 2, 4]);
+  });
+
+  it("nur neue zum Ausprobieren", () => {
+    expect(filter({ nurNeue: true })).toEqual([2, 5]);
+    expect(filter({ nurNeue: true, kategorien: ["Reis"] })).toEqual([2]);
   });
 
   it("nur Favoriten und nur vegetarisch", () => {

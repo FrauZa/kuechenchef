@@ -15,6 +15,7 @@ const tag = (i: number) => ({
 const beispiel = (): PersoenlicheDaten => ({
   ...leerePersoenlicheDaten(),
   favoriten: ["rezept-01", "dips-tomatendip"],
+  ausprobieren: ["rezept-03"],
   bewertungen: { "rezept-01": 5, "rezept-02": 2 },
   einstellungen: { ...STANDARD_EINSTELLUNGEN, standardPersonen: 2, design: "dunkel" },
   plaene: [{ id: "p1", erstelltAm: "2026-11-20T10:00:00.000Z", wocheAb: "2026-11-23", tage: [0, 1, 2, 3, 4, 5, 6].map(tag) as never }],
@@ -30,7 +31,7 @@ describe("Sicherung exportieren und wieder einlesen", () => {
     if (!ergebnis.ok) return;
     expect(ergebnis.daten).toEqual(daten);
     expect(ergebnis.erstelltAm).toBe("2026-11-20T12:00:00.000Z");
-    expect(ergebnis.zusammenfassung).toBe("2 Favoriten, 2 Bewertungen, 1 Wochenplan");
+    expect(ergebnis.zusammenfassung).toBe("2 Favoriten, 1× „Neu“, 2 Bewertungen, 1 Wochenplan");
   });
 
   it("Dateiname mit Datum", () => {
@@ -55,6 +56,12 @@ describe("bereinigeDaten", () => {
   it("leere oder kaputte Daten → Standardwerte", () => {
     expect(bereinigeDaten(null)).toEqual(leerePersoenlicheDaten());
     expect(bereinigeDaten({ favoriten: "x", plaene: 5 })).toEqual(leerePersoenlicheDaten());
+  });
+
+  it("ältere Daten ohne Neu-Markierungen bleiben erhalten", () => {
+    const d = bereinigeDaten({ favoriten: ["a", "a", 3] });
+    expect(d.favoriten).toEqual(["a"]);
+    expect(d.ausprobieren).toEqual([]);
   });
 
   it("ergänzt fehlende Einstellungen und begrenzt Zahlen", () => {

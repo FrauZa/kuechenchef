@@ -23,6 +23,7 @@ function plan(id: string, erstelltAm: string, wocheAb: string): Wochenplan {
 function beispiel(): PersoenlicheDaten {
   const d = leerePersoenlicheDaten();
   d.favoriten = ["rezept-3", "dip-1", "rezept-1"];
+  d.ausprobieren = ["rezept-2", "rezept-4"];
   d.bewertungen = { "rezept-1": 5, "rezept-2": 3 };
   d.notizen = { "rezept-1": "weniger Salz\n10 Min. länger" };
   d.einstellungen.planRegeln.minVegetarisch = 3;
@@ -53,6 +54,7 @@ describe("flach / wendeAn", () => {
     expect(flach(ziel)).toEqual(flach(quelle));
     expect(ziel.plaene.map((p) => p.id)).toEqual(["p2", "p1"]);
     expect(ziel.favoriten).toEqual(quelle.favoriten);
+    expect(ziel.ausprobieren).toEqual(quelle.ausprobieren);
     expect(ziel.einkaufslisten.p2.eigene.map((e) => e.text)).toEqual(["Kaffee", "Spülmittel"]);
     expect(ziel.plaene[0].tage[4].eigenesGericht).toEqual({ titel: "Pizza", zutaten: ["Mehl", "Mozzarella"] });
   });
@@ -88,15 +90,17 @@ describe("flach / wendeAn", () => {
     expect(unterschiede(flach(alt), flach(structuredClone(alt)))).toEqual([]);
   });
 
-  it("Löschen (null) entfernt Favorit, Bewertung, Notiz, Haken und eigenen Eintrag", () => {
+  it("Löschen (null) entfernt Favorit, Neu-Markierung, Bewertung, Notiz, Haken und eigenen Eintrag", () => {
     const ziel = wendeAn(beispiel(), [
       { schluessel: "favorit:dip-1", wert: null },
+      { schluessel: "ausprobieren:rezept-4", wert: null },
       { schluessel: "bewertung:rezept-2", wert: null },
       { schluessel: "notiz:rezept-1", wert: null },
       { schluessel: "haken:p2:milch", wert: null },
       { schluessel: "eintrag:p2:e1", wert: null },
     ]);
     expect(ziel.favoriten).toEqual(["rezept-3", "rezept-1"]);
+    expect(ziel.ausprobieren).toEqual(["rezept-2"]);
     expect(ziel.bewertungen).toEqual({ "rezept-1": 5 });
     expect(ziel.notizen).toEqual({});
     expect(ziel.einkaufslisten.p2.abgehakt).toEqual({ "zwiebel:rot": "2 Stück" });

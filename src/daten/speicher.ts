@@ -22,6 +22,8 @@ const MAX_PLAENE = 52;
  */
 interface SpeicherAktionen {
   favoritUmschalten: (id: string) => void;
+  /** Markierung „neu, möchte ich ausprobieren“ setzen oder entfernen. */
+  ausprobierenUmschalten: (id: string) => void;
   bewerten: (id: string, bewertung: Bewertung | null) => void;
   /** Notiz zu einem Rezept setzen – leerer Text löscht sie. */
   notizSetzen: (id: string, text: string) => void;
@@ -53,6 +55,7 @@ export function nurDaten(s: PersoenlicheDaten): PersoenlicheDaten {
   return {
     version: s.version,
     favoriten: s.favoriten,
+    ausprobieren: s.ausprobieren,
     bewertungen: s.bewertungen,
     notizen: s.notizen,
     einstellungen: s.einstellungen,
@@ -79,6 +82,11 @@ export const useSpeicher = create<PersoenlicheDaten & SpeicherAktionen>()(
       favoritUmschalten: (id) =>
         set((s) => ({
           favoriten: s.favoriten.includes(id) ? s.favoriten.filter((f) => f !== id) : [...s.favoriten, id],
+        })),
+
+      ausprobierenUmschalten: (id) =>
+        set((s) => ({
+          ausprobieren: s.ausprobieren.includes(id) ? s.ausprobieren.filter((x) => x !== id) : [...s.ausprobieren, id],
         })),
 
       bewerten: (id, bewertung) =>

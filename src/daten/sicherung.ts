@@ -144,12 +144,14 @@ function bereinigeListe(x: unknown): Einkaufsliste {
   return { abgehakt, eigene };
 }
 
+/** Liste von IDs ohne Doppelte; alles andere fällt weg. */
+const bereinigeIds = (x: unknown): string[] =>
+  Array.isArray(x) ? [...new Set(x.filter((id): id is string => typeof id === "string"))] : [];
+
 /** Macht aus beliebigen (evtl. alten oder beschädigten) Daten gültige persönliche Daten. */
 export function bereinigeDaten(x: unknown): PersoenlicheDaten {
   const d = istObjekt(x) ? x : {};
   const leer = leerePersoenlicheDaten();
-
-  const favoriten = Array.isArray(d.favoriten) ? [...new Set(d.favoriten.filter((f) => typeof f === "string"))] : [];
 
   const bewertungen: Record<string, Bewertung> = {};
   if (istObjekt(d.bewertungen)) {
@@ -181,7 +183,8 @@ export function bereinigeDaten(x: unknown): PersoenlicheDaten {
 
   return {
     ...leer,
-    favoriten,
+    favoriten: bereinigeIds(d.favoriten),
+    ausprobieren: bereinigeIds(d.ausprobieren),
     bewertungen,
     notizen,
     einstellungen: bereinigeEinstellungen(d.einstellungen),
@@ -199,13 +202,13 @@ export function sicherungsDateiname(jetzt = new Date()): string {
 }
 
 export function erstelleSicherung(daten: PersoenlicheDaten, jetzt = new Date()): string {
-  const { version, favoriten, bewertungen, notizen, einstellungen, plaene, aktuellerPlanId, einkaufslisten } = daten;
+  const { version, favoriten, ausprobieren, bewertungen, notizen, einstellungen, plaene, aktuellerPlanId, einkaufslisten } = daten;
   return JSON.stringify(
     {
       app: SICHERUNG_KENNUNG,
       version: 1,
       erstelltAm: jetzt.toISOString(),
-      daten: { version, favoriten, bewertungen, notizen, einstellungen, plaene, aktuellerPlanId, einkaufslisten },
+      daten: { version, favoriten, ausprobieren, bewertungen, notizen, einstellungen, plaene, aktuellerPlanId, einkaufslisten },
     },
     null,
     2,
@@ -240,12 +243,13 @@ export function leseSicherung(text: string): ImportErgebnis {
   };
 }
 
-/** "3 Favoriten, 5 Bewertungen, 4 Wochenpläne" (Notizen nur, wenn es welche gibt) */
+/** "3 Favoriten, 5 Bewertungen, 4 Wochenpläne" (Neu-Markierungen und Notizen nur, wenn es welche gibt) */
 export function zusammenfassung(d: PersoenlicheDaten): string {
   const teil = (n: number, eins: string, viele: string) => `${n} ${n === 1 ? eins : viele}`;
   const notizen = Object.keys(d.notizen).length;
   return [
     teil(d.favoriten.length, "Favorit", "Favoriten"),
+    ...(d.ausprobieren.length ? [`${d.ausprobieren.length}× „Neu“`] : []),
     teil(Object.keys(d.bewertungen).length, "Bewertung", "Bewertungen"),
     ...(notizen ? [teil(notizen, "Notiz", "Notizen")] : []),
     teil(d.plaene.length, "Wochenplan", "Wochenpläne"),

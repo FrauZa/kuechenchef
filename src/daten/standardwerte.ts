@@ -21,6 +21,7 @@ export function leerePersoenlicheDaten(): PersoenlicheDaten {
   return {
     version: 1,
     favoriten: [],
+    ausprobieren: [],
     bewertungen: {},
     notizen: {},
     einstellungen: structuredClone(STANDARD_EINSTELLUNGEN),

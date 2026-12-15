@@ -112,6 +112,8 @@ export interface PersoenlicheDaten {
   version: 1;
   /** IDs von Rezepten (und Sammlungseinträgen). */
   favoriten: string[];
+  /** IDs von Rezepten, die als „neu, möchte ich ausprobieren“ markiert sind. */
+  ausprobieren: string[];
   bewertungen: Record<string, Bewertung>;
   /** Eigene Notizen zu Rezepten und Sammlungseinträgen, z. B. "weniger Salz". */
   notizen: Record<string, string>;

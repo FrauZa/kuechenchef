@@ -10,6 +10,12 @@
   container-type: inline-size;
 }
 
+/* Als „neu, möchte ich ausprobieren“ markiert: farbiger Rahmen */
+.neu {
+  border-color: var(--neu);
+  box-shadow: 0 0 0 3px var(--neu);
+}
+
 .link {
   display: flex;
   flex-direction: column;
@@ -96,13 +102,19 @@
   color: var(--stern);
 }
 
-/* Herz oben rechts auf dem Bild, mit hellem Grund, damit es auf jedem Foto sichtbar ist */
+/* „Neu“ oben links, Herz oben rechts auf dem Bild – mit hellem Grund, damit sie auf jedem Foto sichtbar sind */
+.neuKnopf,
 .herz {
   position: absolute;
   top: 8px;
-  right: 8px;
-  width: 48px;
-  height: 48px;
   background: var(--flaeche);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
+
+.neuKnopf {
+  left: 8px;
+}
+
+.herz {
+  right: 8px;
 }

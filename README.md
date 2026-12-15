@@ -42,7 +42,7 @@ Wie du die Tablet-Version über GitHub auf Vercel bringst und wie die NAS-Versio
 
 ## Persönliche Daten
 
-Favoriten, Bewertungen, Notizen, Wochenpläne, Einkaufslisten und Einstellungen liegen im Browser des jeweiligen Geräts.
+Favoriten, Markierungen „Neu“ (möchte ich ausprobieren), Bewertungen, Notizen, Wochenpläne, Einkaufslisten und Einstellungen liegen im Browser des jeweiligen Geräts.
 Unter *Einstellungen → Datensicherung* kannst du sie als Datei sichern, auf ein anderes Gerät übertragen oder löschen.
 
 Unter *Einstellungen → Gemeinsam nutzen* verbindest du ein Gerät mit eurem Küchenchef-Server. Dann gleichen alle verbundenen Geräte diese Daten miteinander ab. Hell/Dunkel bleibt pro Gerät. Wie das funktioniert, steht in `src/daten/abgleich/`.
