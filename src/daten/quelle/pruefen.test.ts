@@ -42,6 +42,16 @@ describe("pruefeRezeptDaten", () => {
     expect(pruefeRezeptDaten(JSON.stringify(ohne)).sammlungen).toEqual([]);
   });
 
+  it("ergänzt fehlende Listen, z. B. Tipps bei den Schritten", () => {
+    const { beilagen: _b, passtDazu: _p, ...rest } = testRezept;
+    const schritte = [{ nr: 1, teile: [{ art: "text", text: "Nudeln kochen." }] }];
+    const r = pruefeRezeptDaten(export_({ rezepte: [{ ...rest, schritte }] })).rezepte[0];
+    expect(r.schritte[0].tipps).toEqual([]);
+    expect(r.schritte[0].teile).toHaveLength(1);
+    expect(r.beilagen).toEqual([]);
+    expect(r.passtDazu).toEqual([]);
+  });
+
   it("nimmt Fotos als Daten-Adresse an", () => {
     const rezepte = [{ ...testRezept, bild: "data:image/jpeg;base64,AAAA" }];
     expect(pruefeRezeptDaten(export_({ rezepte })).rezepte[0].bild).toMatch(/^data:image\/jpeg/);

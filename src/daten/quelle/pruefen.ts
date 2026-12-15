@@ -1,4 +1,4 @@
-import type { RezeptDaten } from "../../types/rezept";
+import type { Rezept, RezeptDaten, SammlungsEintrag, Schritt } from "../../types/rezept";
 
 /** Kennzeichen der Datei aus `npm run export` (scripts/export-rezepte.mjs). */
 export const FORMAT = "kuechenchef-rezepte";
@@ -23,6 +23,43 @@ function vollstaendig(r: unknown): boolean {
     typeof x.zeit === "object" &&
     (x.bild === undefined || (typeof x.bild === "string" && x.bild.startsWith("data:image/")))
   );
+}
+
+const liste = <T>(x: T[] | undefined): T[] => (Array.isArray(x) ? x : []);
+
+const mitAllenListen = (schritte: Schritt[] | undefined): Schritt[] =>
+  liste(schritte).map((s) => ({ ...s, teile: liste(s.teile), tipps: liste(s.tipps) }));
+
+/**
+ * Ergänzt Listen, die in einer von Hand bearbeiteten rezepte.json fehlen können
+ * (z. B. „tipps“ bei einem Schritt). Die App verlässt sich überall darauf, dass sie da sind.
+ */
+export function ergaenzeFehlendes(d: RezeptDaten): RezeptDaten {
+  return {
+    ...d,
+    rezepte: d.rezepte.map(
+      (r): Rezept => ({
+        ...r,
+        schritte: mitAllenListen(r.schritte),
+        hauptbestandteile: liste(r.hauptbestandteile),
+        beilagen: liste(r.beilagen),
+        passtDazu: liste(r.passtDazu),
+        passtAuchDazu: liste(r.passtAuchDazu),
+      }),
+    ),
+    sammlungen: liste(d.sammlungen).map(
+      (s): SammlungsEintrag => ({
+        ...s,
+        gehoertZu: liste(s.gehoertZu),
+        passtAuchZuRezepte: liste(s.passtAuchZuRezepte),
+        zutaten: liste(s.zutaten),
+        basiszutaten: liste(s.basiszutaten),
+        schritte: mitAllenListen(s.schritte),
+        tipps: liste(s.tipps),
+        hinweise: liste(s.hinweise),
+      }),
+    ),
+  };
 }
 
 /**
@@ -54,10 +91,10 @@ export function pruefeRezeptDaten(text: string): RezeptDaten {
     if (!vollstaendig(r)) throw new Error(`Rezept Nr. ${i + 1} in der Datei ist unvollständig. ${NEU_ERZEUGEN}`);
   });
 
-  return {
+  return ergaenzeFehlendes({
     version: 1,
     importiertAm: typeof d.importiertAm === "string" ? d.importiertAm : null,
     rezepte: d.rezepte as RezeptDaten["rezepte"],
     sammlungen: Array.isArray(d.sammlungen) ? (d.sammlungen as RezeptDaten["sammlungen"]) : [],
-  };
+  });
 }

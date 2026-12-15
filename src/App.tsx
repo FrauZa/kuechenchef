@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router";
 import Navigation from "./komponenten/Navigation";
 import UpdateHinweis from "./komponenten/UpdateHinweis";
+import Fehlerfang from "./komponenten/Fehlerfang";
 import Platzhalter from "./komponenten/Platzhalter";
 import Uebersicht from "./seiten/Uebersicht";
 import Kategorien from "./seiten/Kategorien";
@@ -39,19 +40,21 @@ export default function App() {
   return (
     <div className="app">
       <main className={breit ? "inhalt inhalt-breit" : "inhalt"}>
-        <Routes>
-          <Route path="/" element={<Uebersicht />} />
-          <Route path="/kategorien" element={<Kategorien />} />
-          <Route path="/rezept/:id" element={<RezeptAnsicht />} />
-          <Route path="/rezept/:id/kochen" element={<Kochmodus />} />
-          <Route path="/sammlung/:id" element={<SammlungsEintragAnsicht />} />
-          <Route path="/wochenplan" element={<WochenplanSeite />} />
-          <Route path="/wochenplan/verlauf" element={<WochenplanVerlauf />} />
-          <Route path="/einkauf" element={<Einkauf />} />
-          <Route path="/sammlungen" element={<Sammlungen />} />
-          <Route path="/einstellungen" element={<Einstellungen />} />
-          <Route path="*" element={<Platzhalter titel="Seite nicht gefunden" />} />
-        </Routes>
+        <Fehlerfang seite={pathname}>
+          <Routes>
+            <Route path="/" element={<Uebersicht />} />
+            <Route path="/kategorien" element={<Kategorien />} />
+            <Route path="/rezept/:id" element={<RezeptAnsicht />} />
+            <Route path="/rezept/:id/kochen" element={<Kochmodus />} />
+            <Route path="/sammlung/:id" element={<SammlungsEintragAnsicht />} />
+            <Route path="/wochenplan" element={<WochenplanSeite />} />
+            <Route path="/wochenplan/verlauf" element={<WochenplanVerlauf />} />
+            <Route path="/einkauf" element={<Einkauf />} />
+            <Route path="/sammlungen" element={<Sammlungen />} />
+            <Route path="/einstellungen" element={<Einstellungen />} />
+            <Route path="*" element={<Platzhalter titel="Seite nicht gefunden" />} />
+          </Routes>
+        </Fehlerfang>
       </main>
       <UpdateHinweis />
       <Navigation />

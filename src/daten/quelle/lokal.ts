@@ -1,5 +1,5 @@
 import type { RezeptDaten } from "../../types/rezept";
-import { pruefeRezeptDaten } from "./pruefen";
+import { ergaenzeFehlendes, pruefeRezeptDaten } from "./pruefen";
 
 /**
  * Datenquelle „lokal“ (Tablet-Version):
@@ -43,7 +43,8 @@ export async function ladeAusGeraet(): Promise<RezeptDaten> {
     throw new Error("Dieser Browser kann keine Daten speichern. Ist ein privates Fenster geöffnet?");
   }
   const gespeichert = await mitTabelle<RezeptDaten | undefined>("readonly", (t) => t.get(SCHLUESSEL));
-  return gespeichert ?? LEER;
+  // Auch schon früher eingelesene Dateien können Lücken haben
+  return gespeichert ? ergaenzeFehlendes(gespeichert) : LEER;
 }
 
 /** Eine ausgewählte rezepte.json prüfen und auf dem Gerät speichern. */
