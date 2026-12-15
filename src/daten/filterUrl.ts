@@ -11,7 +11,7 @@ import type { DauerGruppe } from "../types/persoenlich";
 
 const DAUER: DauerGruppe[] = ["schnell", "mittel", "lang"];
 
-export function filterAusUrl(p: URLSearchParams): RezeptFilter {
+function filterAusUrl(p: URLSearchParams): RezeptFilter {
   const sort = p.get("sort") as Sortierung | null;
   return {
     suche: p.get("q") ?? "",

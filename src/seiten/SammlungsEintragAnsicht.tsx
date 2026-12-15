@@ -44,7 +44,7 @@ function Inhalt({ eintrag, rezepte }: { eintrag: SammlungsEintrag; rezepte: Reze
       <header className={styles.kopf}>
         <h1 className={styles.titel}>{eintrag.name}</h1>
         <div className={styles.kopfKnoepfe}>
-          <DruckKnopf rund />
+          <DruckKnopf />
           <FavoritKnopf id={eintrag.id} titel={eintrag.name} />
         </div>
       </header>

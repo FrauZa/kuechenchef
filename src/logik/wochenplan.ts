@@ -48,7 +48,7 @@ export type RegelName =
   | "doppelt";
 
 /** Von der schwächsten zur stärksten Regel – in dieser Reihenfolge wird gelockert. */
-export const REGELN_SCHWACH_ZUERST: RegelName[] = [
+const REGELN_SCHWACH_ZUERST: RegelName[] = [
   "letztePlaene",
   "fisch",
   "vegetarisch",
@@ -89,7 +89,7 @@ function gleicheHauptzutat(a: Rezept, b: Rezept): boolean {
 }
 
 /** Mindestanzahl vegetarisch/Fisch – bei kurzen Plänen anteilig weniger. */
-export function mindestanzahlen(anzahlTage: number, regeln: PlanRegeln, fischVorhanden: boolean) {
+function mindestanzahlen(anzahlTage: number, regeln: PlanRegeln, fischVorhanden: boolean) {
   return {
     vegetarisch: Math.min(regeln.minVegetarisch, Math.floor(anzahlTage / 3)),
     fisch: fischVorhanden ? Math.min(regeln.fischProWoche, Math.floor(anzahlTage / 4)) : 0,
@@ -97,7 +97,7 @@ export function mindestanzahlen(anzahlTage: number, regeln: PlanRegeln, fischVor
 }
 
 /** Vorliebe: Favoriten ×3, Bewertung 5 ×3, 4 ×2, 3 ×1, 2 ×0,4, 1 ×0,15 */
-export function gewicht(r: Rezept, ctx: PlanKontext): number {
+function gewicht(r: Rezept, ctx: PlanKontext): number {
   let g = 1;
   if (ctx.favoriten.includes(r.id)) g *= 3;
   const b = ctx.bewertungen[r.id];
@@ -166,7 +166,7 @@ export interface ErzeugenOptionen {
  *   [letztePlaene], [fisch], … [doppelt]  je eine einzelne Regel, schwächste zuerst
  *   [letztePlaene, fisch], …             mehrere, von der schwächsten an
  */
-export function* lockerungsStufen(): Generator<RegelName[]> {
+function* lockerungsStufen(): Generator<RegelName[]> {
   yield [];
   for (const r of REGELN_SCHWACH_ZUERST) yield [r];
   for (let k = 2; k <= REGELN_SCHWACH_ZUERST.length; k++) yield REGELN_SCHWACH_ZUERST.slice(0, k);

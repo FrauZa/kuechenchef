@@ -23,7 +23,7 @@ export interface GruppenConfig {
   gruppen: { name: string; stichwoerter: string[] }[];
 }
 
-export const SONSTIGES = "Sonstiges";
+const SONSTIGES = "Sonstiges";
 
 /** Immer Basiszutat, auch wenn sie in der Zutatentabelle steht. */
 const FESTE_BASIS = ["salz", "pfeffer", "öl"];
@@ -149,7 +149,7 @@ function grundEinheit(wert: number, einheit: string): [number, string] {
   return [wert, einheit];
 }
 
-export function formatiereTeil(t: MengenTeil): string {
+function formatiereTeil(t: MengenTeil): string {
   let wert = rundeMenge(t.wert, t.einheit);
   let einheit = t.einheit;
   if ((einheit === "g" || einheit === "ml") && wert >= 1000) {

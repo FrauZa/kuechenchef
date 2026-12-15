@@ -52,7 +52,7 @@ function Inhalt({ rezept, sammlungen }: { rezept: Rezept; sammlungen: SammlungsE
       <header className={styles.kopf}>
         <h1 className={styles.titel}>{rezept.titel}</h1>
         <div className={styles.kopfKnoepfe}>
-          <DruckKnopf rund text="Rezept drucken" />
+          <DruckKnopf text="Rezept drucken" />
           <FavoritKnopf id={rezept.id} titel={rezept.titel} />
         </div>
       </header>

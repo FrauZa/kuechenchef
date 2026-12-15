@@ -19,7 +19,7 @@ import { leerePersoenlicheDaten, PERSONEN_MAX, PERSONEN_MIN, STANDARD_EINSTELLUN
  * Laden aus dem Browser-Speicher (neue Einstellungen in späteren Versionen bekommen so ihren Standard).
  */
 
-export const SICHERUNG_KENNUNG = "kuechenchef-sicherung";
+const SICHERUNG_KENNUNG = "kuechenchef-sicherung";
 
 /** Erlaubte Bereiche für Zahlen in den Einstellungen (auch für die Einstellungsseite). */
 export const GRENZEN = {
@@ -87,7 +87,7 @@ export function bereinigeEinstellungen(x: unknown): Einstellungen {
 
 /** Längster Name / längste Zutatenzeile eines eigenen Gerichts und höchstens so viele Zutaten. */
 export const MAX_EIGENER_TEXT = 120;
-export const MAX_EIGENE_ZUTATEN = 40;
+const MAX_EIGENE_ZUTATEN = 40;
 
 /** Eigenes Gericht mit Namen, sonst null. Leere Zutatenzeilen fallen weg. */
 export function bereinigeEigenesGericht(x: unknown): EigenesGericht | null {

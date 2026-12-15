@@ -3,9 +3,7 @@ import type { Rezept } from "../types/rezept";
 import type { PlanTag, Wochenplan, Wochentag } from "../types/persoenlich";
 import type { PlanKontext } from "../logik/wochenplan";
 import { useSpeicher } from "./speicher";
-
 import { neueId } from "./id";
-export { neueId };
 
 function alsDatum(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

@@ -54,7 +54,7 @@ export function formatiereZahl(wert: number): string {
   return wert.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 }
 
-export function formatiereMenge(wert: number, einheit: string, ca = false): string {
+function formatiereMenge(wert: number, einheit: string, ca = false): string {
   return `${ca ? "ca. " : ""}${formatiereZahl(wert)}${einheit ? ` ${einheit}` : ""}`;
 }
 

@@ -1,12 +1,4 @@
 /* ---------- Tageskarten ---------- */
-.tage {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .tag {
   position: relative;
   background: var(--flaeche);
@@ -355,7 +347,7 @@
   font-weight: 600;
 }
 
-.eigenesFormular label .leise {
+.eigenesFormular label :global(.leise) {
   font-weight: 400;
 }
 

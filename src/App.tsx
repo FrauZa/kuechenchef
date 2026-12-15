@@ -3,7 +3,7 @@ import { Route, Routes, useLocation, useNavigationType } from "react-router";
 import Navigation from "./komponenten/Navigation";
 import UpdateHinweis from "./komponenten/UpdateHinweis";
 import Fehlerfang from "./komponenten/Fehlerfang";
-import Platzhalter from "./komponenten/Platzhalter";
+import NichtGefunden from "./komponenten/NichtGefunden";
 import Uebersicht from "./seiten/Uebersicht";
 import Kategorien from "./seiten/Kategorien";
 import RezeptAnsicht from "./seiten/RezeptAnsicht";
@@ -52,7 +52,7 @@ export default function App() {
             <Route path="/einkauf" element={<Einkauf />} />
             <Route path="/sammlungen" element={<Sammlungen />} />
             <Route path="/einstellungen" element={<Einstellungen />} />
-            <Route path="*" element={<Platzhalter titel="Seite nicht gefunden" />} />
+            <Route path="*" element={<NichtGefunden />} />
           </Routes>
         </Fehlerfang>
       </main>

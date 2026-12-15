@@ -16,7 +16,7 @@ let cache: Promise<RezeptDaten> | null = null;
 const zuhoerer = new Set<() => void>();
 
 /** Lädt die Rezeptdaten (einmal pro Sitzung). */
-export function ladeRezeptDaten(): Promise<RezeptDaten> {
+function ladeRezeptDaten(): Promise<RezeptDaten> {
   if (!cache) cache = datenquelle === "nas" ? ladeVomServer() : ladeAusGeraet();
   return cache;
 }

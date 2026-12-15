@@ -40,7 +40,7 @@ const sha256 = (text) => createHash("sha256").update(text).digest("hex");
  * Gleiche Zeitpunkte (sehr selten) entscheidet der Wert, damit alle Geräte zum selben Ergebnis kommen.
  * Dieselbe Regel steht in src/daten/abgleich/kern.ts.
  */
-export function istNeuer(a, b) {
+function istNeuer(a, b) {
   if (!b) return true;
   if (a.geaendert !== b.geaendert) return a.geaendert > b.geaendert;
   return JSON.stringify(a.wert) > JSON.stringify(b.wert);
