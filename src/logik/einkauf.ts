@@ -17,6 +17,8 @@ import { berechneMenge, formatiereZahl, rundeMenge } from "./mengen";
  * - Gruppen kommen aus config/einkauf-gruppen.json (Stichwörter, siehe `gruppeFuer`).
  * - Eigene Gerichte im Plan (nicht aus den Rezepten) bringen ihre Zutatenzeilen so mit,
  *   wie sie eingetragen wurden – gleiche Zeilen an mehreren Tagen werden zu einer.
+ * - Extras (Backen & Dessert) zählen an jedem Tag mit, auch an freien Tagen:
+ *   Rezepte mit ihrer Menge (Brot: ½×/1×/2×, sonst Personen), eigene wie eigene Gerichte.
  */
 
 export interface GruppenConfig {
@@ -180,6 +182,10 @@ function gerichteAusPlan(
   const gerichte: Gericht[] = [];
   tage.forEach((t) => {
     const tag = t.wochentag;
+    for (const e of t.extras ?? []) {
+      const r = e.rezeptId ? rezepte.get(e.rezeptId) : undefined;
+      if (r) gerichte.push({ ...r, ziel: e.menge, tag });
+    }
     if (!t.geplant || (!t.rezeptId && !t.eigenesGericht)) return;
     const r = t.rezeptId ? rezepte.get(t.rezeptId) : undefined;
     if (r) gerichte.push({ ...r, ziel: r.mengenArt === "faktor" ? 1 : t.personen, tag });
@@ -235,12 +241,15 @@ export function berechneEinkauf(
     }
   }
 
-  // Eigene Gerichte: Zutatenzeilen wie eingetragen
-  const eigeneGerichte = tage.filter((t) => t.geplant && t.eigenesGericht && !t.rezeptId);
-  for (const t of eigeneGerichte) {
-    for (const zeile of t.eigenesGericht!.zutaten) {
+  // Eigene Gerichte und eigene Extras: Zutatenzeilen wie eingetragen
+  const eigeneGerichte = tage.flatMap((t) => [
+    ...(t.geplant && t.eigenesGericht && !t.rezeptId ? [{ gericht: t.eigenesGericht, tag: t.wochentag }] : []),
+    ...(t.extras ?? []).flatMap((e) => (!e.rezeptId && e.eigenes ? [{ gericht: e.eigenes, tag: t.wochentag }] : [])),
+  ]);
+  for (const { gericht, tag } of eigeneGerichte) {
+    for (const zeile of gericht.zutaten) {
       const text = zeile.trim();
-      if (text) posten(einkauf, text, `gericht:${normal(text)}`, t.wochentag);
+      if (text) posten(einkauf, text, `gericht:${normal(text)}`, tag);
     }
   }
 

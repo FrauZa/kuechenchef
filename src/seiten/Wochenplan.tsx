@@ -10,6 +10,7 @@ import TageEinstellungen from "../komponenten/plan/TageEinstellungen";
 import RezeptAuswahl from "../komponenten/plan/RezeptAuswahl";
 import BeilagenAuswahl from "../komponenten/plan/BeilagenAuswahl";
 import EigenesGerichtFormular from "../komponenten/plan/EigenesGerichtFormular";
+import ExtraAuswahl, { EXTRA_FORMULAR } from "../komponenten/plan/ExtraAuswahl";
 import WochenplanDruck from "../komponenten/druck/WochenplanDruck";
 import { useEinkaufsliste } from "../daten/einkauf";
 import { useAktuellerPlan, useSpeicher } from "../daten/speicher";
@@ -23,8 +24,10 @@ import {
   tageAusVorlage,
   usePlanKontext,
 } from "../daten/plan";
+import { neueId } from "../daten/id";
+import { MAX_EXTRAS } from "../daten/sicherung";
 import { begruendung, erzeugePlan, pruefePlan, tauscheTag } from "../logik/wochenplan";
-import { WOCHENTAGE, type PlanTag, type Wochenplan } from "../types/persoenlich";
+import { WOCHENTAGE, type PlanExtra, type PlanTag, type Wochenplan } from "../types/persoenlich";
 import type { Rezept, SammlungsEintrag } from "../types/rezept";
 import styles from "./Wochenplan.module.css";
 
@@ -96,7 +99,8 @@ function ErsterPlan({ rezepte }: { rezepte: Rezept[] }) {
 
 // ---------- Plan anzeigen und anpassen ----------
 
-type Auswahl = { art: "rezept" | "beilage" | "eigenes"; index: number } | null;
+/** Offenes Auswahlfenster. Bei "extra" mit extraId: selbst eingetragenes Extra bearbeiten. */
+type Auswahl = { art: "rezept" | "beilage" | "eigenes" | "extra"; index: number; extraId?: string } | null;
 
 function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte: Rezept[]; sammlungen: SammlungsEintrag[] }) {
   const planAendern = useSpeicher((s) => s.planAendern);
@@ -128,6 +132,16 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
     tagAendern(plan.id, i, a);
   };
 
+  // Backen & Dessert
+  const setzeExtras = (i: number, extras: PlanExtra[]) => aendereTag(i, { extras: extras.length ? extras : undefined });
+  const extraHinzufuegen = (i: number, extra: Omit<PlanExtra, "id">) => {
+    const bisher = plan.tage[i].extras ?? [];
+    if (bisher.length < MAX_EXTRAS) setzeExtras(i, [...bisher, { id: neueId(), ...extra }]);
+  };
+  const extraAendern = (i: number, id: string, a: Partial<PlanExtra>) =>
+    setzeExtras(i, (plan.tage[i].extras ?? []).map((e) => (e.id === id ? { ...e, ...a } : e)));
+  const extraEntfernen = (i: number, id: string) => setzeExtras(i, (plan.tage[i].extras ?? []).filter((e) => e.id !== id));
+
   const neuVorschlagen = () => setzeTage(erzeugePlan(plan.tage, ctx), true);
   const tauschen = (i: number) => {
     const neu = tauscheTag(plan.tage, i, ctx);
@@ -157,6 +171,7 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
   const text = begruendung(plan.tage, rezepte);
   const anzahlGeplant = plan.tage.filter((t) => t.geplant && t.rezeptId).length;
   const auswahlTag = auswahl ? plan.tage[auswahl.index] : null;
+  const auswahlExtra = auswahl?.extraId ? auswahlTag?.extras?.find((e) => e.id === auswahl.extraId) : undefined;
 
   return (
     <>
@@ -210,6 +225,11 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
               onLeeren={() => aendereTag(i, OHNE_GERICHT)}
               onSperren={() => aendereTag(i, { gesperrt: !t.gesperrt })}
               onEinplanen={() => aendereTag(i, { geplant: true })}
+              rezeptFuer={(id) => nachId.get(id)}
+              onExtraNeu={() => setAuswahl({ art: "extra", index: i })}
+              onExtraBearbeiten={(id) => setAuswahl({ art: "extra", index: i, extraId: id })}
+              onExtraMenge={(id, menge) => extraAendern(i, id, { menge })}
+              onExtraEntfernen={(id) => extraEntfernen(i, id)}
             />
           ))}
         </ul>
@@ -326,6 +346,39 @@ function PlanAnsicht({ plan, rezepte, sammlungen }: { plan: Wochenplan; rezepte:
                 eigenesGericht: gericht,
                 ...(bleibtBeilage ? {} : { beilageId: undefined }),
               });
+              setAuswahl(null);
+            }}
+          />
+        )}
+      </Dialog>
+
+      <Dialog
+        offen={auswahl?.art === "extra"}
+        titel={auswahl ? `Backen & Dessert am ${WOCHENTAGE[auswahl.index]}` : ""}
+        onSchliessen={() => setAuswahl(null)}
+      >
+        {auswahl && auswahlTag && auswahlExtra?.eigenes && (
+          <EigenesGerichtFormular
+            key={auswahlExtra.id}
+            gericht={auswahlExtra.eigenes}
+            onSpeichern={(eigenes) => {
+              extraAendern(auswahl.index, auswahlExtra.id, { eigenes });
+              setAuswahl(null);
+            }}
+            {...EXTRA_FORMULAR}
+          />
+        )}
+        {auswahl && auswahlTag && !auswahl.extraId && (
+          <ExtraAuswahl
+            key={auswahl.index}
+            rezepte={rezepte}
+            onRezept={(r) => {
+              const menge = r.mengenArt === "faktor" ? 1 : auswahlTag.geplant ? auswahlTag.personen : standardPersonen;
+              extraHinzufuegen(auswahl.index, { rezeptId: r.id, menge });
+              setAuswahl(null);
+            }}
+            onEigenes={(eigenes) => {
+              extraHinzufuegen(auswahl.index, { rezeptId: null, eigenes, menge: 1 });
               setAuswahl(null);
             }}
           />

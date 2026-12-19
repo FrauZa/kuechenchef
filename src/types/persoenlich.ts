@@ -58,6 +58,21 @@ export interface EigenesGericht {
   zutaten: string[];
 }
 
+/**
+ * Zusätzlich an einem Tag: Brot, Kuchen, Torte, Dessert … – unabhängig vom Hauptgericht.
+ * Entweder ein Rezept aus der Sammlung (meist „Brot & Backen“) oder selbst eingetragen.
+ * Die Zutaten kommen mit auf die Einkaufsliste; der Plan-Vorschlag lässt Extras in Ruhe.
+ */
+export interface PlanExtra {
+  id: string;
+  /** Rezept aus der Sammlung – oder null, dann ist `eigenes` gesetzt. */
+  rezeptId: string | null;
+  /** Selbst eingetragen, z. B. „Schwarzwälder Kirschtorte“ mit Zutaten. */
+  eigenes?: EigenesGericht;
+  /** Menge: bei Brot-Rezepten der Faktor (½, 1, 2), bei anderen Rezepten die Personenzahl. */
+  menge: number;
+}
+
 export interface PlanTag {
   wochentag: Wochentag;
   /** Ist dieser Tag angehakt (soll geplant werden)? */
@@ -72,6 +87,8 @@ export interface PlanTag {
   gesperrt: boolean;
   /** Optional dazugelegter Salat oder Dip (ID eines Sammlungseintrags). */
   beilageId?: string;
+  /** Backen & Dessert an diesem Tag – auch an freien Tagen möglich. Bleibt beim Tauschen und Neu-Vorschlagen am Tag. */
+  extras?: PlanExtra[];
 }
 
 export interface Wochenplan {

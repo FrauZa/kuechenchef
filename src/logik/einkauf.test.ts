@@ -194,6 +194,45 @@ describe("Haken und Text", () => {
   });
 });
 
+describe("Backen & Dessert (Extras)", () => {
+  const brot = rezept("brot", [{ name: "Mehl", mengen: { 1: m(500) } }, z("Wasser", 100, "ml")], [], { mengenArt: "faktor" });
+  const nachtisch = rezept("pudding", [z("Milch", 250, "ml")]);
+
+  it("zählen mit ihrer Menge – auch an freien Tagen und neben dem Hauptgericht", () => {
+    const liste = berechneEinkauf(
+      woche(
+        tag(0, "pudding", 2, { extras: [{ id: "x", rezeptId: "brot", menge: 2 }] }),
+        tag(5, null, 2, { geplant: false, extras: [{ id: "y", rezeptId: "pudding", menge: 4 }] }),
+      ),
+      karte(brot, nachtisch),
+      new Map(),
+      config,
+    );
+    const alle = liste.gruppen.flatMap((g) => g.posten);
+    expect(alle.find((p) => p.name === "Mehl")!.mengenText).toBe("1 kg");
+    const milch = alle.find((p) => p.name === "Milch")!;
+    expect(milch.mengenText).toBe("1,5 l"); // 2 Pers. Hauptgericht + 4 Pers. Extra
+    expect(milch.tage).toEqual([0, 5]);
+    expect(liste.gerichte).toBe(3);
+  });
+
+  it("selbst eingetragene bringen ihre Zutatenzeilen mit", () => {
+    const liste = berechneEinkauf(
+      woche(
+        tag(6, null, 2, {
+          geplant: false,
+          extras: [{ id: "t", rezeptId: null, eigenes: { titel: "Torte", zutaten: ["400 g Sahne", "Erdbeeren"] }, menge: 1 }],
+        }),
+      ),
+      new Map(),
+      new Map(),
+      config,
+    );
+    expect(liste.gruppen.flatMap((g) => g.posten).map((p) => p.name).sort()).toEqual(["400 g Sahne", "Erdbeeren"]);
+    expect(liste.gerichte).toBe(1);
+  });
+});
+
 describe("Eigene Gerichte im Plan", () => {
   const r = rezept("r", [z("Zwiebel", 1, "Stück")]);
 

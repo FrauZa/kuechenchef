@@ -40,6 +40,10 @@ export default function WochenplanDruck({ plan, rezepte, sammlungen, einkauf }: 
             const r = t.geplant && t.rezeptId ? rezeptNachId.get(t.rezeptId) : undefined;
             const titel = r?.titel ?? (t.geplant ? t.eigenesGericht?.titel : undefined);
             const beilage = titel && t.beilageId ? beilageNachId.get(t.beilageId) : undefined;
+            const extras = (t.extras ?? [])
+              .map((e) => (e.rezeptId ? rezeptNachId.get(e.rezeptId)?.titel : e.eigenes?.titel))
+              .filter(Boolean)
+              .join(", ");
             return (
               <tr key={i} className={titel ? undefined : styles.frei}>
                 <td>
@@ -58,6 +62,7 @@ export default function WochenplanDruck({ plan, rezepte, sammlungen, einkauf }: 
                   ) : (
                     "–"
                   )}
+                  {extras && <span className={styles.beilage}>Backen &amp; Dessert: {extras}</span>}
                 </td>
                 <td className={styles.zahl}>{r ? zeitText(r) : titel ? "–" : ""}</td>
                 <td className={styles.zahl}>{titel ? t.personen : ""}</td>

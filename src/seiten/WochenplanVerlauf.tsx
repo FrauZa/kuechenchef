@@ -48,14 +48,24 @@ function Liste({ rezepte }: { rezepte: Rezept[] }) {
           </h2>
           <span className={styles.klein}>erstellt am {datumLang(p.erstelltAm)}</span>
           <ol>
-            {p.tage.map((t, i) =>
-              t.geplant && (t.rezeptId || t.eigenesGericht) ? (
+            {p.tage.map((t, i) => {
+              const gericht =
+                t.geplant && t.rezeptId
+                  ? (titel.get(t.rezeptId) ?? "(Rezept nicht mehr vorhanden)")
+                  : t.geplant
+                    ? t.eigenesGericht?.titel
+                    : undefined;
+              const extras = (t.extras ?? [])
+                .map((e) => (e.rezeptId ? titel.get(e.rezeptId) : e.eigenes?.titel))
+                .filter(Boolean)
+                .join(", ");
+              return gericht || extras ? (
                 <li key={i}>
                   <span className={styles.verlaufTag}>{WOCHENTAGE[i].slice(0, 2)}</span>
-                  {t.rezeptId ? (titel.get(t.rezeptId) ?? "(Rezept nicht mehr vorhanden)") : t.eigenesGericht!.titel}
+                  {[gericht, extras && `🍰 ${extras}`].filter(Boolean).join(" · ")}
                 </li>
-              ) : null,
-            )}
+              ) : null;
+            })}
           </ol>
           <p className={styles.klein}>{begruendung(p.tage, rezepte)}</p>
           <div className={styles.knoepfe}>

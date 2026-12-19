@@ -16,6 +16,14 @@ function plan(id: string, erstelltAm: string, wocheAb: string): Wochenplan {
       personen: 2 + (i % 3),
       ...(i === 1 ? { beilageId: "salat-1", gesperrt: true } : {}),
       ...(i === 4 ? { rezeptId: null, eigenesGericht: { titel: "Pizza", zutaten: ["Mehl", "Mozzarella"] } } : {}),
+      ...(i === 6
+        ? {
+            extras: [
+              { id: "x1", rezeptId: "rezept-brot", menge: 2 },
+              { id: "x2", rezeptId: null, eigenes: { titel: "Käsekuchen", zutaten: ["Quark"] }, menge: 1 },
+            ],
+          }
+        : {}),
     })),
   };
 }
@@ -57,6 +65,7 @@ describe("flach / wendeAn", () => {
     expect(ziel.ausprobieren).toEqual(quelle.ausprobieren);
     expect(ziel.einkaufslisten.p2.eigene.map((e) => e.text)).toEqual(["Kaffee", "Spülmittel"]);
     expect(ziel.plaene[0].tage[4].eigenesGericht).toEqual({ titel: "Pizza", zutaten: ["Mehl", "Mozzarella"] });
+    expect(ziel.plaene[0].tage[6].extras).toEqual(quelle.plaene[0].tage[6].extras);
   });
 
   it("Hell/Dunkel wird nicht abgeglichen", () => {

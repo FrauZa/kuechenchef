@@ -46,6 +46,16 @@ const tagWert = (t: PlanTag) => ({
   ...(t.eigenesGericht ? { eigenesGericht: { titel: t.eigenesGericht.titel, zutaten: t.eigenesGericht.zutaten } } : {}),
   gesperrt: t.gesperrt,
   ...(t.beilageId ? { beilageId: t.beilageId } : {}),
+  ...(t.extras?.length
+    ? {
+        extras: t.extras.map((e) => ({
+          id: e.id,
+          rezeptId: e.rezeptId,
+          ...(e.eigenes ? { eigenes: { titel: e.eigenes.titel, zutaten: e.eigenes.zutaten } } : {}),
+          menge: e.menge,
+        })),
+      }
+    : {}),
 });
 
 const einstellungenWert = ({ einstellungen: e }: PersoenlicheDaten) => ({

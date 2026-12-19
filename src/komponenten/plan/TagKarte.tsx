@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import {
+  CakeSlice,
   CalendarPlus,
   Eraser,
   GripVertical,
@@ -9,6 +10,7 @@ import {
   LockOpen,
   NotebookPen,
   Pencil,
+  Plus,
   Salad,
   Shuffle,
   Sparkles,
@@ -16,8 +18,11 @@ import {
   X,
 } from "lucide-react";
 import type { Rezept, SammlungsEintrag } from "../../types/rezept";
-import { WOCHENTAGE, type PlanTag } from "../../types/persoenlich";
+import { WOCHENTAGE, type PlanExtra, type PlanTag } from "../../types/persoenlich";
 import { tagesDatum } from "../../daten/plan";
+import { FAKTOREN } from "../../daten/ziel";
+import { PERSONEN_MAX, PERSONEN_MIN } from "../../daten/standardwerte";
+import { formatiereZahl } from "../../logik/mengen";
 import { useSpeicher } from "../../daten/speicher";
 import { dauerGruppe, passtZuZeitlimit } from "../../logik/dauer";
 import ZeitBadge from "../ZeitBadge";
@@ -39,6 +44,12 @@ interface Props {
   onLeeren: () => void;
   onSperren: () => void;
   onEinplanen: () => void;
+  /** Rezept zu einer ID (für Extras) */
+  rezeptFuer: (id: string) => Rezept | undefined;
+  onExtraNeu: () => void;
+  onExtraBearbeiten: (id: string) => void;
+  onExtraMenge: (id: string, menge: number) => void;
+  onExtraEntfernen: (id: string) => void;
 }
 
 export default function TagKarte(p: Props) {
@@ -208,7 +219,97 @@ export default function TagKarte(p: Props) {
         </div>
       )}
 
+      <Extras {...p} />
+
       {p.meldung && <p className={styles.meldung}>{p.meldung}</p>}
+    </li>
+  );
+}
+
+const mengenText = (r: Rezept, menge: number) =>
+  r.mengenArt === "faktor" ? `${formatiereZahl(menge)}× Rezept` : `${menge} ${menge === 1 ? "Person" : "Pers."}`;
+
+/** Backen & Dessert: Liste der Extras des Tages und Knopf zum Hinzufügen. */
+function Extras(p: Props) {
+  const extras = p.tag.extras ?? [];
+  const tagName = WOCHENTAGE[p.index];
+  return (
+    <div className={styles.extras}>
+      {extras.length > 0 && (
+        <ul className={styles.extraListe}>
+          {extras.map((e) => (
+            <ExtraZeile
+              key={e.id}
+              extra={e}
+              rezept={e.rezeptId ? p.rezeptFuer(e.rezeptId) : undefined}
+              onBearbeiten={() => p.onExtraBearbeiten(e.id)}
+              onMenge={(m) => p.onExtraMenge(e.id, m)}
+              onEntfernen={() => p.onExtraEntfernen(e.id)}
+            />
+          ))}
+        </ul>
+      )}
+      <button type="button" className={styles.extraNeu} onClick={p.onExtraNeu} aria-label={`Backen oder Dessert am ${tagName} eintragen`}>
+        <Plus size={16} aria-hidden="true" /> Backen &amp; Dessert
+      </button>
+    </div>
+  );
+}
+
+interface ExtraZeileProps {
+  extra: PlanExtra;
+  rezept?: Rezept;
+  onBearbeiten: () => void;
+  onMenge: (menge: number) => void;
+  onEntfernen: () => void;
+}
+
+function ExtraZeile({ extra, rezept, onBearbeiten, onMenge, onEntfernen }: ExtraZeileProps) {
+  const titel = rezept?.titel ?? extra.eigenes?.titel ?? "(Rezept nicht mehr vorhanden)";
+  const mengen = rezept
+    ? rezept.mengenArt === "faktor"
+      ? [...FAKTOREN]
+      : Array.from({ length: PERSONEN_MAX - PERSONEN_MIN + 1 }, (_, i) => PERSONEN_MIN + i)
+    : [];
+  if (rezept && !mengen.includes(extra.menge)) mengen.push(extra.menge);
+  const anzahl = extra.eigenes?.zutaten.length ?? 0;
+
+  return (
+    <li className={styles.extraZeile}>
+      <CakeSlice size={16} aria-hidden="true" className={styles.extraIcon} />
+      <span className={styles.extraTitel}>
+        {rezept ? (
+          <Link to={`/rezept/${rezept.id}?p=${extra.menge}`}>{titel}</Link>
+        ) : extra.eigenes ? (
+          <button type="button" className={styles.gerichtKnopf} onClick={onBearbeiten}>
+            {titel}
+          </button>
+        ) : (
+          <span className="leise">{titel}</span>
+        )}
+        {extra.eigenes && (
+          <span className={styles.extraInfo}>
+            {anzahl > 0 ? ` · ${anzahl} ${anzahl === 1 ? "Zutat" : "Zutaten"}` : " · ohne Zutaten"}
+          </span>
+        )}
+      </span>
+      {rezept && (
+        <select
+          className={styles.extraMenge}
+          value={extra.menge}
+          onChange={(ev) => onMenge(Number(ev.target.value))}
+          aria-label={`Menge für ${titel}`}
+        >
+          {mengen.map((m) => (
+            <option key={m} value={m}>
+              {mengenText(rezept, m)}
+            </option>
+          ))}
+        </select>
+      )}
+      <button type="button" className={styles.beilageWeg} onClick={onEntfernen} aria-label={`${titel} entfernen`}>
+        <X size={16} aria-hidden="true" />
+      </button>
     </li>
   );
 }

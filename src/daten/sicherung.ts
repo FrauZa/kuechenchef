@@ -5,6 +5,7 @@ import type {
   Einkaufsliste,
   Einstellungen,
   PersoenlicheDaten,
+  PlanExtra,
   PlanTag,
   Wochenplan,
 } from "../types/persoenlich";
@@ -104,12 +105,36 @@ export function bereinigeEigenesGericht(x: unknown): EigenesGericht | null {
   return { titel, zutaten };
 }
 
+/** Höchstens so viele Extras (Backen & Dessert) an einem Tag. */
+export const MAX_EXTRAS = 10;
+
+/** Extra mit Rezept oder eigenem Eintrag, sonst null. Menge auf ½ … PERSONEN_MAX begrenzt (Standard 1). */
+export function bereinigeExtra(x: unknown): PlanExtra | null {
+  if (!istObjekt(x) || typeof x.id !== "string" || !x.id) return null;
+  const rezeptId = typeof x.rezeptId === "string" && x.rezeptId ? x.rezeptId : null;
+  const eigenes = rezeptId ? null : bereinigeEigenesGericht(x.eigenes);
+  if (!rezeptId && !eigenes) return null;
+  const menge =
+    typeof x.menge === "number" && Number.isFinite(x.menge) ? Math.min(PERSONEN_MAX, Math.max(0.5, x.menge)) : 1;
+  return { id: x.id, rezeptId, ...(eigenes ? { eigenes } : {}), menge };
+}
+
+function bereinigeExtras(x: unknown): PlanExtra[] {
+  if (!Array.isArray(x)) return [];
+  const gesehen = new Set<string>();
+  return x
+    .map(bereinigeExtra)
+    .filter((e): e is PlanExtra => e !== null && !gesehen.has(e.id) && !!gesehen.add(e.id))
+    .slice(0, MAX_EXTRAS);
+}
+
 const ZEITLIMITS: (DauerGruppe | null)[] = ["schnell", "mittel", "lang", null];
 
 export function bereinigeTag(x: unknown, i: number): PlanTag {
   const t = istObjekt(x) ? x : {};
   const rezeptId = typeof t.rezeptId === "string" ? t.rezeptId : null;
   const eigenesGericht = rezeptId ? null : bereinigeEigenesGericht(t.eigenesGericht);
+  const extras = bereinigeExtras(t.extras);
   return {
     wochentag: i as PlanTag["wochentag"],
     geplant: t.geplant === true,
@@ -119,6 +144,7 @@ export function bereinigeTag(x: unknown, i: number): PlanTag {
     ...(eigenesGericht ? { eigenesGericht } : {}),
     gesperrt: t.gesperrt === true,
     ...(typeof t.beilageId === "string" ? { beilageId: t.beilageId } : {}),
+    ...(extras.length ? { extras } : {}),
   };
 }
 

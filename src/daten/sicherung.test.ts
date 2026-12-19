@@ -91,6 +91,49 @@ describe("bereinigeDaten", () => {
   });
 });
 
+describe("bereinigeTag – Backen & Dessert", () => {
+  const basis = { geplant: false, personen: 2, zeitlimit: null, rezeptId: null, gesperrt: false };
+
+  it("behält gültige Extras, auch an freien Tagen", () => {
+    const t = bereinigeTag(
+      {
+        ...basis,
+        extras: [
+          { id: "a", rezeptId: "brot", menge: 0.5 },
+          { id: "b", rezeptId: null, eigenes: { titel: " Torte ", zutaten: ["Sahne", ""] }, menge: 1 },
+        ],
+      },
+      6,
+    );
+    expect(t.extras).toEqual([
+      { id: "a", rezeptId: "brot", menge: 0.5 },
+      { id: "b", rezeptId: null, eigenes: { titel: "Torte", zutaten: ["Sahne"] }, menge: 1 },
+    ]);
+  });
+
+  it("ungültige und doppelte fallen weg, Menge wird begrenzt", () => {
+    const t = bereinigeTag(
+      {
+        ...basis,
+        extras: [
+          { id: "a", rezeptId: "brot", menge: 99 },
+          { id: "a", rezeptId: "brot2", menge: 1 },
+          { id: "c", rezeptId: null, eigenes: { titel: " " }, menge: 1 },
+          { rezeptId: "ohne-id", menge: 1 },
+          { id: "d", rezeptId: "x", menge: "viel" },
+          "Quatsch",
+        ],
+      },
+      0,
+    );
+    expect(t.extras).toEqual([
+      { id: "a", rezeptId: "brot", menge: 8 },
+      { id: "d", rezeptId: "x", menge: 1 },
+    ]);
+    expect(bereinigeTag({ ...basis, extras: [] }, 0)).not.toHaveProperty("extras");
+  });
+});
+
 describe("bereinigeTag – eigene Gerichte", () => {
   const basis = { geplant: true, personen: 2, zeitlimit: null, rezeptId: null, gesperrt: false };
 

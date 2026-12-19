@@ -8,10 +8,20 @@ interface Props {
   /** Bisheriges eigenes Gericht des Tages (zum Bearbeiten) */
   gericht?: EigenesGericht;
   onSpeichern: (gericht: EigenesGericht) => void;
+  /** Beschriftung und Beispiele (Standard: Hauptgericht) */
+  bezeichnung?: string;
+  titelBeispiel?: string;
+  zutatenBeispiel?: string;
 }
 
 /** Gericht eintragen, das nicht in den Rezepten steht – optional mit Zutaten für die Einkaufsliste. */
-export default function EigenesGerichtFormular({ gericht, onSpeichern }: Props) {
+export default function EigenesGerichtFormular({
+  gericht,
+  onSpeichern,
+  bezeichnung = "Gericht",
+  titelBeispiel = "z. B. Omas Gulasch, Pizza bestellen, Reste",
+  zutatenBeispiel = "500 g Rindergulasch\n2 Zwiebeln\n1 Becher Schmand",
+}: Props) {
   const [titel, setTitel] = useState(gericht?.titel ?? "");
   const [zutaten, setZutaten] = useState(gericht?.zutaten.join("\n") ?? "");
 
@@ -24,12 +34,12 @@ export default function EigenesGerichtFormular({ gericht, onSpeichern }: Props) 
   return (
     <form className={styles.eigenesFormular} onSubmit={speichern}>
       <label>
-        Gericht
+        {bezeichnung}
         <input
           type="text"
           value={titel}
           onChange={(e) => setTitel(e.target.value)}
-          placeholder="z. B. Omas Gulasch, Pizza bestellen, Reste"
+          placeholder={titelBeispiel}
           maxLength={MAX_EIGENER_TEXT}
           autoComplete="off"
           autoFocus
@@ -42,7 +52,7 @@ export default function EigenesGerichtFormular({ gericht, onSpeichern }: Props) 
           value={zutaten}
           onChange={(e) => setZutaten(e.target.value)}
           rows={6}
-          placeholder={"500 g Rindergulasch\n2 Zwiebeln\n1 Becher Schmand"}
+          placeholder={zutatenBeispiel}
         />
       </label>
       <button type="submit" className="knopf knopf-haupt" disabled={!titel.trim()}>
